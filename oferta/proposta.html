@@ -308,6 +308,17 @@ const PAGES = [
   p.text(M+200,70,brl(K.dem),"SB",24,C.mint);
   p.text(W-M-24,72,"Caso alinhado com outros em que já tivemos sucesso.","SB",13,C.white,"r");
 },
+(p,K) => { base(p,K.D,0,"Casos semelhantes ao seu","Decisões com a mesma tese");
+  card(p,M,100,W-2*M,320,C.soft,null);
+  const cx = W/2;
+  [[-34,-6,C.pale],[-24,4,C.white]].forEach(([dx,dy,f]) => { p.rrect(cx+dx,318+dy,58,74,6,f,C.teal); });
+  [0,1,2,3].forEach(i => p.rect(cx-14,374-i*12,i===3?24:38,4,C.line));
+  p.rect(cx-14,322,38,6,C.gold);
+  p.text(cx,262,"Vamos ver agora decisões reais de casos como o seu.","SB",24,C.tealD,"c");
+  p.text(cx,230,"Processos contra administradoras de consórcio, com a mesma tese do seu caso.","S",15,C.muted,"c");
+  p.text(cx,140,"Decisões públicas, com os dados das partes preservados.","S",11,C.muted,"c");
+  p.text(cx,124,"Cada caso é analisado individualmente; resultados anteriores não garantem resultado idêntico.","S",11,C.muted,"c");
+},
 (p,K) => { const {D,v,cen,ent,ex} = K; base(p,D,5,"Quanto você pode recuperar","Retorno sobre o investimento");
   const cw = (W-2*M-40)/3;
   cen.forEach(([nome,desc,total],i) => { const x = M+i*(cw+20), hi = i===1;
@@ -377,7 +388,7 @@ const PAGES = [
   p.text(W/2,116,"Proposta válida até "+D.validade+".","S",14,C.gold,"c");
   p.text(W/2,86,D.responsavel+"   •   WhatsApp "+D.whatsapp+"   •   "+D.email+"   •   "+D.site,"S",11.5,C.pale,"c");
 }];
-const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
+const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Casos semelhantes","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
 
 $("hdrlogo").innerHTML = LOGO.map(pl => '<polygon fill="#fff" points="'+pl.map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>').join('');
 const holder = $("slides");
