@@ -215,10 +215,10 @@ function calc(d){
   const cen = [["Conservador","Restituição integral + correção e juros",va],["Provável","Restituição atualizada + dano moral",va+dm],["Máximo","Restituição em dobro + correção + dano moral",2*va+dm]];
   const bn = Math.round(num(d.boleto_n)), bv = num(d.boleto_v), cn = Math.round(num(d.cartao_n)), sj = Math.round(num(d.sj_n));
   const pag = [];
-  if (bn > 0 && bv > 0) pag.push(["Plano 1","Boleto parcelado",bn+"x de "+brl(bv),"Total de "+brl(bn*bv)+", sem pesar no caixa."]);
-  if (sj > 1 && ent > 0) pag.push(["Plano "+(pag.length+1),"Boleto sem juros",sj+"x de "+brl(ent/sj),"Total de "+brl(ent)+", sem nenhum acréscimo."]);
-  pag.push(["Plano "+(pag.length+1),"À vista",brl(ent),bn>0&&bv*bn>ent?"Economia de "+brl(bn*bv-ent)+" em relação ao boleto em "+bn+"x.":"Pix ou boleto, na assinatura."]);
+  pag.push(["Plano 1","À vista",brl(ent),bn>0&&bv*bn>ent?"Economia de "+brl(bn*bv-ent)+" em relação ao boleto em "+bn+"x.":"Pix ou boleto, na assinatura."]);
   if (cn > 0) pag.push(["Plano "+(pag.length+1),"Cartão de crédito","até "+cn+"x","Com as taxas da operadora do cartão."]);
+  if (sj > 1 && ent > 0) pag.push(["Plano "+(pag.length+1),"Boleto sem juros",sj+"x de "+brl(ent/sj),"Total de "+brl(ent)+", sem nenhum acréscimo."]);
+  if (bn > 0 && bv > 0) pag.push(["Plano "+(pag.length+1),"Boleto parcelado",bn+"x de "+brl(bv),"Total de "+brl(bn*bv)+", sem pesar no caixa."]);
   const dem = num(d.valor_demanda) > 0 ? num(d.valor_demanda) : va+dm;
   return {D:Object.assign({}, d, {cliente:(d.cliente||"CLIENTE").toUpperCase().trim()}), v, va, dm, ent, ex, cen, pag, dem,
     docs:d.documentos.split("\n").map(s => s.trim()).filter(Boolean)};
