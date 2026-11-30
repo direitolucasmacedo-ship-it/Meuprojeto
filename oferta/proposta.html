@@ -263,10 +263,10 @@ const PAGES = [
    ["Atendimento personalizado","Você nunca será apenas mais um cliente. Cada história importa e é tratada de forma humana."],
    ["Acompanhamento integral","Não deixamos você sozinho: estamos ao seu lado até o fim do processo."],
    ["Equipe especializada","Atuação concentrada em demandas contra bancos e consórcios. Foco total no seu tipo de caso."],
-   ["Direto no WhatsApp","Fale com alguém da nossa equipe pelo "+K.D.whatsapp+". Você não fica com nenhuma dúvida."]].forEach(([t,d],i) => {
+   ["Um escritório na palma da sua mão","Fale com alguém da nossa equipe pelo "+K.D.whatsapp+". Você não fica com nenhuma dúvida."]].forEach(([t,d],i) => {
     const x = M+(i%3)*(cw+20), y = 262-Math.floor(i/3)*(ch+18);
     card(p,x,y,cw,ch); check(p,x+20,y+ch-34,C.teal,16);
-    p.text(x+46,y+ch-34,t,"SB",15,C.tealD);
+    p.text(x+46,y+ch-34,t,"SB",Math.min(15,15*(cw-62)/p.width(t,"SB",15)),C.tealD);
     para(p,x+20,y+ch-62,d,cw-40,"S",12,C.muted,16); });
 },
 (p,K) => { const {D,v} = K; base(p,D,2,"Onde você está hoje","O problema");
