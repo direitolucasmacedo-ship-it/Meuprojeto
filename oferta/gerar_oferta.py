@@ -32,8 +32,15 @@ DADOS = {
     "fator_atualizacao": 0.23,      # correção monetária + juros sobre o valor pago (23%)
     "dano_moral_estimado": 10000.00,
     # Condição comercial (ajuste conforme a política do escritório)
-    "entrada": 0.00,                # honorários iniciais
+    "entrada": 3500.00,             # honorários iniciais — DEPENDE DO CASO (valor de exemplo)
     "honorarios_exito": 0.30,       # percentual sobre o valor efetivamente recuperado
+    # Formas de pagamento da entrada: (título, destaque, observação, nº de parcelas p/ mostrar valor)
+    "pagamento": [
+        ("À vista", "Pix ou boleto", "Pagamento único na assinatura.", 1),
+        ("Cartão de crédito", "até 12x", "Com as taxas da operadora do cartão.", 12),
+        ("Boleto", "até 3x sem juros", "Parcelas mensais sem acréscimo.", 3),
+        ("Boleto", "até 10x", "Com acréscimo de juros.", 0),
+    ],
     "prazo_ajuizamento": "até 10 dias úteis",
     "validade_condicao": "7 dias",
     "site": "ferreirasilvaadvs.com.br",
@@ -298,13 +305,16 @@ for i, (nome, desc, total) in enumerate(cen):
     text(c, x + 22, 226, "Líquido para você", "S", 11, sub)
     text(c, x + 22, 200, brl(liquido), "SB", 18, HexColor("#8FD3B0") if destaque else GREEN)
     mult = total / v
-    text(c, x + 22, 170, f"{mult:.1f}x o valor que você perdeu", "SI", 11, sub)
+    text(c, x + 22, 170, f"{mult:.1f}x o valor que você perdeu".replace(".", ","), "SI", 11, sub)
 card(c, M, 56, W - 2 * M, 76, fill=TEAL_SOFT, stroke=None)
-entrada_txt = "R$ 0 de entrada" if D["entrada"] == 0 else f"{brl(D['entrada'])} de entrada"
-text(c, M + 24, 104, f"Seu investimento inicial: {entrada_txt}.", "SB", 15, TEAL_DARK)
-para(c, M + 24, 82, f"Honorários de {int(D['honorarios_exito']*100)}% apenas sobre o que for efetivamente recuperado. "
+liq_prov = cen[1][2] * (1 - D["honorarios_exito"]) - D["entrada"]
+text(c, M + 24, 110, f"Seu investimento: {brl(D['entrada'])} de entrada + {int(D['honorarios_exito']*100)}% sobre o êxito.",
+     "SB", 14, TEAL_DARK)
+text(c, M + 24, 90, f"No cenário provável, cada R$ 1 investido na entrada retorna {brl(liq_prov / D['entrada'])} líquidos para você.",
+     "SB", 12.5, GREEN)
+para(c, M + 24, 70, f"O líquido já desconta a entrada e os honorários de êxito. "
      "Valores estimados e ilustrativos; o resultado depende da análise judicial e não pode ser garantido.",
-     W - 2 * M - 48, "S", 11, MUTED, 14)
+     W - 2 * M - 48, "S", 10, MUTED, 13)
 c.showPage()
 
 # ===== 6. TUDO O QUE VOCÊ RECEBE =====
@@ -330,28 +340,33 @@ for i, (t, d) in enumerate(itens):
     text(c, x + 56, y - 14, d, "S", 11.5, MUTED)
 c.showPage()
 
-# ===== 7. NOSSO COMPROMISSO (GARANTIA) =====
-page_base(c, 7, "Nosso compromisso com você", "Risco zero de entrada")
-card(c, M, 250, W - 2 * M, 170, fill=TEAL_DARK, stroke=None)
-text(c, W / 2, 374, "Você não paga nada para começar.", "SB", 30, white, "c")
-text(c, W / 2, 336, "Nossos honorários só existem se o seu dinheiro voltar.", "S", 18, HexColor("#BFD6DB"), "c")
-text(c, W / 2, 282, "Ou seja: o risco é nosso. Se nós não recuperarmos, você não nos deve honorários.",
-     "SI", 13, GOLD, "c")
-cw = (W - 2 * M - 40) / 3
-comp = [
-    ("Ação em " + D["prazo_ajuizamento"].replace("até ", "até\n"), "Após o envio da documentação, o processo é protocolado — sem enrolação."),
-    ("Transparência total", "Você acompanha cada etapa e sabe exatamente em que pé está o caso."),
-    ("Atendimento humano", "Um advogado de verdade responde você, não um robô."),
-]
-for i, (t, d) in enumerate(comp):
+# ===== 7. INVESTIMENTO E FORMAS DE PAGAMENTO =====
+page_base(c, 7, "Seu investimento", "Condições da proposta")
+card(c, M, 236, W - 2 * M, 184, fill=TEAL_DARK, stroke=None)
+half = (W - 2 * M) / 2
+text(c, M + 36, 384, "ENTRADA", "SB", 11, GOLD)
+text(c, M + 36, 336, brl(D["entrada"]), "SB", 40, white)
+text(c, M + 36, 312, "para iniciar todo o trabalho do seu caso", "S", 13, HexColor("#BFD6DB"))
+c.setStrokeColor(HexColor("#2E5A64")); c.setLineWidth(1); c.line(M + half, 300, M + half, 400)
+text(c, M + half + 36, 384, "HONORÁRIOS DE ÊXITO", "SB", 11, GOLD)
+text(c, M + half + 36, 336, f"{int(D['honorarios_exito']*100)}%", "SB", 40, white)
+text(c, M + half + 36, 312, "somente sobre o valor efetivamente recuperado", "S", 13, HexColor("#BFD6DB"))
+pct = D["entrada"] / v * 100
+text(c, W / 2, 258, f"A entrada equivale a apenas {pct:.1f}% do valor que você já perdeu ({brl(v)}).".replace(".", ",", 1),
+     "SI", 14, GOLD, "c")
+text(c, M, 208, "FORMAS DE PAGAMENTO DA ENTRADA", "SB", 10.5, MUTED)
+opts = D["pagamento"]
+cw = (W - 2 * M - 20 * (len(opts) - 1)) / len(opts)
+for i, (t, dest, obs, n) in enumerate(opts):
     x = M + i * (cw + 20)
-    card(c, x, 60, cw, 168)
-    check(c, x + 20, 196, GREEN, 16)
-    yy = 196
-    for ln in t.split("\n"):
-        text(c, x + 46, yy, ln, "SB", 14, TEAL_DARK)
-        yy -= 18
-    para(c, x + 20, yy - 8, d, cw - 40, "S", 12, MUTED)
+    card(c, x, 52, cw, 140)
+    text(c, x + 18, 166, t, "SB", 14, TEAL_DARK)
+    text(c, x + 18, 140, dest, "SB", 17, TEAL)
+    if n == 1:
+        text(c, x + 18, 116, brl(D["entrada"]), "S", 13, INK)
+    elif n > 1:
+        text(c, x + 18, 116, f"{n}x de {brl(D['entrada'] / n)}" + ("*" if "taxa" in obs else ""), "S", 13, INK)
+    para(c, x + 18, 90, obs, cw - 36, "S", 11, MUTED, 14)
 c.showPage()
 
 # ===== 8. POR QUE AGIR AGORA =====
@@ -374,7 +389,7 @@ c.showPage()
 # ===== 9. PRÓXIMOS PASSOS =====
 page_base(c, 9, "Próximos passos", "Como começamos hoje")
 passos = [
-    ("1", "Aceite da proposta", "Assinatura digital do contrato, ainda nesta reunião."),
+    ("1", "Aceite da proposta", "Assinatura digital do contrato e pagamento da entrada, ainda nesta reunião."),
     ("2", "Envio dos documentos", "Extratos, prints de WhatsApp, e-mails e contrato do consórcio."),
     ("3", "Ação protocolada", f"Em {D['prazo_ajuizamento']}, seu processo já está na Justiça."),
     ("4", "Acompanhamento", "Você recebe atualizações até o dinheiro voltar."),
