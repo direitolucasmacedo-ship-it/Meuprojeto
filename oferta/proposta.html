@@ -45,7 +45,7 @@ textarea{min-height:104px;resize:vertical}
 
 <header class="top">
   <div class="brand">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g fill="#fff"><rect x="6" y="20" width="5" height="18"/><rect x="14" y="12" width="5" height="26"/><rect x="22" y="4" width="5" height="34"/><rect x="30" y="12" width="5" height="26"/><rect x="3" y="39" width="35" height="3"/></g></svg>
+    <svg id="hdrlogo" width="40" height="54" viewBox="138 210 320 432" aria-hidden="true"></svg>
     <div>
       <h1>Gerador de Propostas</h1>
       <p>Ferreira Silva Advocacia · preencha a ficha do lead e baixe o PDF para a reunião</p>
@@ -176,18 +176,31 @@ function para(p,x,y,s,width,f="S",size=13,c=C.ink,lead){ lead = lead || size*1.3
 function card(p,x,y,w,h,fill=C.white,stroke=C.line){ p.rrect(x,y,w,h,10,fill,stroke); }
 function check(p,x,y,c=C.green,s=12){ p.circle(x+s/2, y+s/2-2, s/2, c); p.polyline([[x+s*.27,y+s*.45-2],[x+s*.45,y+s*.27-2],[x+s*.76,y+s*.70-2]], C.white, 1.8); }
 function cross(p,x,y,c=C.red,s=12){ const cx=x+s/2, cy=y+s/2-2, k=s*.28; p.circle(cx,cy,s/2,c); p.line(cx-k,cy-k,cx+k,cy+k,C.white,1.8); p.line(cx-k,cy+k,cx+k,cy-k,C.white,1.8); }
+/* Logo: geometria em coordenadas da foto da marca (y para baixo), convertida para o slide. */
+function logoShapes(){
+  const S = [], arc = (cx,cy,rx,ry,a0,a1,n=24) => Array.from({length:n+1},(_,k) => { const t = a0+(a1-a0)*k/n; return [cx+rx*Math.cos(t), cy+ry*Math.sin(t)]; });
+  const tops = [372,342,296,232];
+  tops.forEach((t,i) => { const xl = 188+58*i, w = 28, r = w/2;
+    S.push([[xl,t],[xl+w,t-16],...arc(xl+r,526,r,r,0,Math.PI,10)]);
+    S.push([[xl,560],[xl+w,560],...arc(xl+r,582,r,r*.9,0,Math.PI,8)]); });
+  S.push([...arc(300,540,152,24,Math.PI,0,40).reverse(), ...arc(306,536,136,9,0,Math.PI,40).reverse()].map(([x,y]) => [x,y]));
+  S.push([...arc(300,592,156,36,Math.PI,0,40).reverse(), ...arc(318,586,132,22,0,Math.PI,40).reverse()]);
+  return S;
+}
+const LOGO = logoShapes();
 function logo(p,x,y,sc,light){
-  const c = light ? C.white : C.tealD;
-  [18,26,34,26].forEach((h,i) => p.rect(x+i*7*sc, y, 4*sc, h*sc, c));
-  p.rect(x-2*sc, y-4*sc, 30*sc, 2.2*sc, c);
-  p.line(x+36*sc, y-4*sc, x+36*sc, y+34*sc, c, .8);
-  p.text(x+44*sc, y+18*sc, "FERREIRA", "SER", 14*sc, c);
-  p.text(x+44*sc, y+3*sc, "SILVA", "SER", 14*sc, c);
-  p.text(x+44*sc, y-5*sc, "A D V O C A C I A", "S", 5.5*sc, c);
+  const c = light ? C.white : C.tealD, k = .0916*sc;
+  const X = px => x+(px-140)*k, Y = py => y+(640-py)*k;
+  LOGO.forEach(poly => p.poly(poly.map(([a,b]) => [X(a),Y(b)]), c));
+  p.line(X(510), Y(212), X(510), Y(636), c, .9*sc);
+  p.text(X(588), Y(402), "FERREIRA", "SER", 12.6*sc, c);
+  p.text(X(588), Y(516), "SILVA", "SER", 12.6*sc, c);
+  let ax = X(592); const fs = 4.4*sc, gap = 3.1*sc;
+  "ADVOCACIA".split("").forEach(ch => { p.text(ax, Y(606), ch, "S", fs, c); ax += p.width(ch,"S",fs)+gap; });
 }
 function base(p,D,n,title,kicker){
   p.rect(0,0,W,H,C.paper); p.rect(0,H-6,W,6,C.teal);
-  logo(p, W-M-110, H-62, .85);
+  logo(p, W-M-104, H-68, .85);
   p.text(M, H-50, kicker.toUpperCase(), "SB", 10.5, C.gold);
   p.text(M, H-82, title, "SB", 28, C.tealD);
   p.line(M,34,W-M,34,C.line,.6);
@@ -212,7 +225,7 @@ function calc(d){
 const PAGES = [
 (p,K) => { const {D,v} = K;
   p.rect(0,0,W,H,C.tealD); p.rect(W*.62,0,W*.38,H,C.teal);
-  logo(p, M, H-90, 1.3, true);
+  logo(p, M, H-96, 1.3, true);
   p.text(M,300,"PROPOSTA DE RECUPERAÇÃO","SB",12,C.gold);
   p.text(M,258,"Seu dinheiro de volta.","SB",40,C.white);
   p.text(M,214,"Com estratégia, prova e prazo.","S",28,C.pale);
@@ -362,6 +375,7 @@ const PAGES = [
 }];
 const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
 
+$("hdrlogo").innerHTML = LOGO.map(pl => '<polygon fill="#fff" points="'+pl.map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>').join('');
 const holder = $("slides");
 const canvases = PAGES.map((_,i) => {
   const h = document.createElement("h2"); h.textContent = (i+1) + ". " + NOMES[i];
