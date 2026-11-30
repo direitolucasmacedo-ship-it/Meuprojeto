@@ -352,13 +352,13 @@ const PAGES = [
     para(p,x+22,362,desc,cw-44,"S",12,sub);
     p.text(x+22,300,"Valor potencial","S",11,sub); p.text(x+22,270,brl(total),"SB",24,fg);
     p.line(x+22,248,x+cw-22,248,hi?C.dkline:C.line,.8);
-    p.text(x+22,226,"Líquido para você","S",11,sub); p.text(x+22,200,brl(total*(1-ex)-ent),"SB",18,hi?C.mint:C.green);
+    p.text(x+22,226,"Líquido para você","S",11,sub); p.text(x+22,200,brl(total*(1-ex)),"SB",18,hi?C.mint:C.green);
     if (v>0) p.text(x+22,170,dec(total/v)+"x o valor que você perdeu","SI",11,sub); });
   card(p,M,56,W-2*M,76,C.soft,null);
   p.text(M+24,110,"Seu investimento: honorários iniciais de "+brl(ent)+" à vista + "+dec(ex*100,0)+"% somente sobre o êxito.","SB",14,C.tealD);
-  const lq = cen[1][2]*(1-ex)-ent;
+  const lq = cen[1][2]*(1-ex);
   if (ent>0) p.text(M+24,90,"No cenário provável, cada R$ 1 investido nos honorários iniciais retorna "+brl(lq/ent)+" líquidos para você.","SB",12.5,C.green);
-  para(p,M+24,70,"O líquido já desconta os honorários iniciais e de êxito. Valores estimados e ilustrativos; o resultado depende da análise judicial e não pode ser garantido.",W-2*M-48,"S",10,C.muted,13);
+  para(p,M+24,70,"O líquido já desconta os honorários de êxito. Valores estimados e ilustrativos; o resultado depende da análise judicial e não pode ser garantido.",W-2*M-48,"S",10,C.muted,13);
 },
 (p,K) => { const {D} = K; base(p,D,6,"Tudo o que você recebe","A oferta completa");
   const cw = (W-2*M-40)/3, ch = 96;
