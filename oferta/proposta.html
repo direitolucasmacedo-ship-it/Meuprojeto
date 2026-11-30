@@ -34,8 +34,6 @@ input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);backgroun
 textarea{min-height:104px;resize:vertical}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
-details{border-top:1px solid var(--line);padding:10px 0 6px}
-summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px;display:flex;align-items:center}
 .slides{display:grid;gap:22px}
 .slides canvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .slides h2{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 -12px}
@@ -101,37 +99,6 @@ summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px;display:fl
       </div>
     </fieldset>
     <fieldset>
-      <legend>Casos semelhantes (opcional)</legend>
-      <p class="hint" style="margin-top:0">Até 3 decisões parecidas com o caso do lead (mesma administradora ou mesmo golpe). Sem nenhuma preenchida, o slide não aparece. Não use nomes de clientes.</p>
-      <details open><summary>Decisão 1</summary>
-      <div class="row">
-        <div><label for="c1_tribunal">Tribunal / vara</label><input id="c1_tribunal" placeholder="Ex.: TJMG, 2ª Vara Cível"></div>
-        <div><label for="c1_admin">Administradora</label><input id="c1_admin"></div>
-      </div>
-      <label for="c1_resultado">Resultado</label><input id="c1_resultado" placeholder="Ex.: restituição em dobro + dano moral">
-      <label for="c1_trecho">Trecho da decisão</label><textarea id="c1_trecho" style="min-height:72px"></textarea>
-      <label for="c1_processo">Nº do processo</label><input id="c1_processo">
-      </details>
-      <details><summary>Decisão 2</summary>
-      <div class="row">
-        <div><label for="c2_tribunal">Tribunal / vara</label><input id="c2_tribunal" placeholder="Ex.: TJMG, 2ª Vara Cível"></div>
-        <div><label for="c2_admin">Administradora</label><input id="c2_admin"></div>
-      </div>
-      <label for="c2_resultado">Resultado</label><input id="c2_resultado" placeholder="Ex.: restituição em dobro + dano moral">
-      <label for="c2_trecho">Trecho da decisão</label><textarea id="c2_trecho" style="min-height:72px"></textarea>
-      <label for="c2_processo">Nº do processo</label><input id="c2_processo">
-      </details>
-      <details><summary>Decisão 3</summary>
-      <div class="row">
-        <div><label for="c3_tribunal">Tribunal / vara</label><input id="c3_tribunal" placeholder="Ex.: TJMG, 2ª Vara Cível"></div>
-        <div><label for="c3_admin">Administradora</label><input id="c3_admin"></div>
-      </div>
-      <label for="c3_resultado">Resultado</label><input id="c3_resultado" placeholder="Ex.: restituição em dobro + dano moral">
-      <label for="c3_trecho">Trecho da decisão</label><textarea id="c3_trecho" style="min-height:72px"></textarea>
-      <label for="c3_processo">Nº do processo</label><input id="c3_processo">
-      </details>
-    </fieldset>
-    <fieldset>
       <legend>Contato do escritório</legend>
       <div class="row">
         <div><label for="whatsapp">WhatsApp</label><input id="whatsapp"></div>
@@ -151,10 +118,9 @@ const EXEMPLO = {cliente:"DINAMICA LOGÍSTICA E TRANSPORTES LTDA",data_reuniao:"
   valor_prejuizo:"59.166,13",empresas:"ANCORA e EMBRACON Administradoras de Consórcio Ltda",tipo_fraude:"Promessa de contemplação em até 60 dias",
   tempo_contratacao:"1 ano e 4 meses",documentos:"Extratos de pagamento\nTestemunha\nConversas no WhatsApp\nE-mails",
   fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",cartao_n:"12",exito:"30",
-  c1_tribunal:"",c1_admin:"",c1_resultado:"",c1_trecho:"",c1_processo:"",c2_tribunal:"",c2_admin:"",c2_resultado:"",c2_trecho:"",c2_processo:"",c3_tribunal:"",c3_admin:"",c3_resultado:"",c3_trecho:"",c3_processo:"",
   prazo:"até 10 dias úteis",validade:"07/12/2026 às 15:00h",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
 const CAMPOS = Object.keys(EXEMPLO);
-const DO_LEAD = ["c1_tribunal","c1_admin","c1_resultado","c1_trecho","c1_processo","c2_tribunal","c2_admin","c2_resultado","c2_trecho","c2_processo","c3_tribunal","c3_admin","c3_resultado","c3_trecho","c3_processo","cliente","valor_prejuizo","empresas","tipo_fraude","tempo_contratacao","documentos","valor_demanda","entrada","boleto_v"];
+const DO_LEAD = ["cliente","valor_prejuizo","empresas","tipo_fraude","tempo_contratacao","documentos","valor_demanda","entrada","boleto_v"];
 const KEY = "fs-proposta-v2";
 let PG = 1;
 const $ = id => document.getElementById(id);
@@ -253,8 +219,7 @@ function calc(d){
   if (cn > 0) pag.push(["Plano "+(pag.length+1),"Cartão de crédito","até "+cn+"x","Com as taxas da operadora do cartão."]);
   const dem = num(d.valor_demanda) > 0 ? num(d.valor_demanda) : va+dm;
   return {D:Object.assign({}, d, {cliente:(d.cliente||"CLIENTE").toUpperCase().trim()}), v, va, dm, ent, ex, cen, pag, dem,
-    docs:d.documentos.split("\n").map(s => s.trim()).filter(Boolean),
-    casos:[1,2,3].map(i => ({tribunal:d["c"+i+"_tribunal"].trim(), admin:d["c"+i+"_admin"].trim(), resultado:d["c"+i+"_resultado"].trim(), trecho:d["c"+i+"_trecho"].trim(), processo:d["c"+i+"_processo"].trim()})).filter(c => c.resultado || c.trecho)};
+    docs:d.documentos.split("\n").map(s => s.trim()).filter(Boolean)};
 }
 
 const PAGES = [
@@ -343,22 +308,6 @@ const PAGES = [
   p.text(M+200,70,brl(K.dem),"SB",24,C.mint);
   p.text(W-M-24,72,"Caso alinhado com outros em que já tivemos sucesso.","SB",13,C.white,"r");
 },
-(p,K) => { base(p,K.D,0,"Casos semelhantes ao seu","Decisões com a mesma tese");
-  const cs = K.casos, n = cs.length, gap = 20, cw = (W-2*M-gap*(n-1))/n, top = 420, bot = 92;
-  cs.forEach((c,i) => { const x = M+i*(cw+gap);
-    card(p,x,bot,cw,top-bot);
-    p.rrect(x,top-44,cw,44,10,C.teal,null); p.rect(x,top-44,cw,12,C.teal);
-    p.text(x+20,top-28,c.tribunal || "Decisão judicial","SB",13,C.white);
-    let y = top-70;
-    if (c.admin){ p.text(x+20,y,"ADMINISTRADORA","SB",9,C.muted); p.text(x+20,y-16,c.admin,"SB",13,C.tealD); y -= 42; }
-    if (c.resultado){ p.text(x+20,y,"RESULTADO","SB",9,C.muted); y = para(p,x+20,y-17,c.resultado,cw-40,"SB",14,C.green,18) - 12; }
-    if (c.trecho){ const lines = split(p,"\u201C"+c.trecho+"\u201D","SI",11.5,cw-52); const room = Math.max(1,Math.floor((y-(bot+40))/15));
-      const shown = lines.slice(0,room); if (lines.length>room) shown[room-1] = shown[room-1].replace(/\s*\S*$/,"")+"\u2026";
-      p.rect(x+20,y-15*shown.length+8,3,15*shown.length,C.gold);
-      shown.forEach((l,j) => p.text(x+32,y-j*15,l,"SI",11.5,C.ink)); }
-    if (c.processo) p.text(x+20,bot+16,"Processo nº "+c.processo,"S",9.5,C.muted); });
-  para(p,M,72,"Decisões públicas, com os dados das partes preservados. Cada caso é analisado individualmente e resultados anteriores não garantem resultado idêntico.",W-2*M,"S",10,C.muted,13);
-},
 (p,K) => { const {D,v,cen,ent,ex} = K; base(p,D,5,"Quanto você pode recuperar","Retorno sobre o investimento");
   const cw = (W-2*M-40)/3;
   cen.forEach(([nome,desc,total],i) => { const x = M+i*(cw+20), hi = i===1;
@@ -428,23 +377,18 @@ const PAGES = [
   p.text(W/2,116,"Proposta válida até "+D.validade+".","S",14,C.gold,"c");
   p.text(W/2,86,D.responsavel+"   •   WhatsApp "+D.whatsapp+"   •   "+D.email+"   •   "+D.site,"S",11.5,C.pale,"c");
 }];
-const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Casos semelhantes","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
+const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
 
 $("hdrlogo").innerHTML = LOGO.map(pl => '<polygon fill="#fff" points="'+pl.map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>').join('');
 const holder = $("slides");
-const OPC = {6: K => K.casos.length > 0};
-const ativo = (i,K) => !OPC[i] || OPC[i](K);
-const heads = [];
 const canvases = PAGES.map((_,i) => {
-  const h = document.createElement("h2"); heads.push(h);
-  const c = document.createElement("canvas"); c.setAttribute("role","img"); c.setAttribute("aria-label","Slide: " + NOMES[i]);
+  const h = document.createElement("h2"); h.textContent = (i+1) + ". " + NOMES[i];
+  const c = document.createElement("canvas"); c.setAttribute("role","img"); c.setAttribute("aria-label","Slide " + (i+1) + ": " + NOMES[i]);
   holder.append(h, c); return c; });
 
 function render(){
   const d = read(); store(d); const K = calc(d); const r = Math.min(2, (window.devicePixelRatio||1)) * 1.25;
-  let pg = 0;
-  canvases.forEach((c,i) => { const on = ativo(i,K); c.hidden = !on; heads[i].hidden = !on; if (!on) return;
-    pg++; heads[i].textContent = pg + ". " + NOMES[i]; c.width = W*r; c.height = H*r; const ctx = c.getContext("2d"); ctx.setTransform(r,0,0,r,0,0); PG = pg; PAGES[i](canvasPainter(ctx), K); });
+  canvases.forEach((c,i) => { c.width = W*r; c.height = H*r; const ctx = c.getContext("2d"); ctx.setTransform(r,0,0,r,0,0); PG = i+1; PAGES[i](canvasPainter(ctx), K); });
 }
 let t = null; $("f").addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 120); });
 $("f").addEventListener("submit", e => e.preventDefault());
@@ -458,7 +402,7 @@ $("baixar").addEventListener("click", async () => {
   const d = read(), K = calc(d);
   const doc = new jspdf.jsPDF({orientation:"landscape", unit:"pt", format:[W,H]});
   doc.setProperties({title:"Proposta de Recuperação — " + K.D.cliente, author:"Ferreira Silva Advocacia"});
-  const p = pdfPainter(doc); let k = 0; PAGES.forEach((fn,i) => { if (!ativo(i,K)) return; p.page(k); PG = ++k; fn(p,K); });
+  const p = pdfPainter(doc); PAGES.forEach((fn,i) => { p.page(i); PG = i+1; fn(p,K); });
   const nome = "Proposta_" + (K.D.cliente.split(/\s+/)[0] || "Cliente").normalize("NFD").replace(/[^\w]/g,"") + ".pdf";
   if (downloads){
     try { await downloads.save({filename:nome, data:doc.output("blob")}); msg("PDF salvo: " + nome); }
