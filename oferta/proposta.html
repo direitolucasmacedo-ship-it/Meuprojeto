@@ -69,7 +69,7 @@ textarea{min-height:104px;resize:vertical}
         <div><label for="responsavel">Responsável</label><input id="responsavel"></div>
       </div>
       <label for="valor_prejuizo">Valor do prejuízo (R$)</label><input id="valor_prejuizo" inputmode="decimal">
-      <label for="empresas">Empresas envolvidas</label><input id="empresas">
+      <label for="empresas">Administradoras</label><input id="empresas">
       <label for="tipo_fraude">Tipo de fraude / promessa</label><input id="tipo_fraude">
       <label for="tempo_contratacao">Tempo desde a contratação</label><input id="tempo_contratacao">
       <label for="documentos">Documentação disponível (um por linha)</label><textarea id="documentos"></textarea>
@@ -123,7 +123,7 @@ textarea{min-height:104px;resize:vertical}
 const EXEMPLO = {cliente:"DINAMICA LOGÍSTICA E TRANSPORTES LTDA",data_reuniao:"30/11/2026",responsavel:"Dr. Rafael Silva",
   valor_prejuizo:"59.166,13",empresas:"ANCORA e EMBRACON Administradoras de Consórcio Ltda",tipo_fraude:"Promessa de contemplação em até 60 dias",
   tempo_contratacao:"1 ano e 4 meses",documentos:"Extratos de pagamento\nTestemunha\nConversas no WhatsApp\nE-mails",
-  fundamentacao:"A empresa aderiu a cotas de consórcio após receber do representante a promessa de contemplação em até 60 dias, condição que foi decisiva para a contratação. Passado mais de um ano, a contemplação não ocorreu e a empresa segue pagando parcelas de um bem que não recebeu.\nConsórcio depende de sorteio ou lance: prometer contemplação em prazo certo é informação enganosa, que vicia a vontade de quem contrata. As administradoras respondem pelos atos de quem vende em seu nome, e as conversas de WhatsApp, os e-mails, os extratos e a testemunha comprovam a promessa feita.\nPor isso é possível buscar a anulação do contrato, a devolução integral dos valores pagos, com correção e juros, a restituição em dobro do que foi cobrado indevidamente e indenização por dano moral.",p2_entrada:"2.990,00",p2_exito:"20",
+  fundamentacao:"O cliente aderiu a cotas de consórcio após receber do representante a promessa de contemplação em até 60 dias, condição que foi decisiva para a contratação. Passado mais de um ano, a contemplação não ocorreu e o cliente segue pagando parcelas de um bem que não recebeu.\nConsórcio depende de sorteio ou lance: prometer contemplação em prazo certo é informação enganosa, que vicia a vontade de quem contrata. As administradoras respondem pelos atos de quem vende em seu nome, e as conversas de WhatsApp, os e-mails, os extratos e a testemunha comprovam a promessa feita.\nPor isso é possível buscar a anulação do contrato, a devolução integral dos valores pagos, com correção e juros, a restituição em dobro do que foi cobrado indevidamente e indenização por dano moral.",p2_entrada:"2.990,00",p2_exito:"20",
   fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",sj_n:"3",cartao_n:"12",exito:"30",
   prazo:"até 10 dias úteis",validade:"07/12/2026 às 15:00h",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
 const CAMPOS = Object.keys(EXEMPLO);
@@ -224,7 +224,7 @@ function calc(d){
   pag.push(["Plano 1","À vista",brl(ent),bn>0&&bv*bn>ent?"Economia de "+brl(bn*bv-ent)+" em relação ao boleto em "+bn+"x.":"Pix ou boleto, na assinatura."]);
   if (cn > 0) pag.push(["Plano "+(pag.length+1),"Cartão de crédito","até "+cn+"x","Com as taxas da operadora do cartão."]);
   if (sj > 1 && ent > 0) pag.push(["Plano "+(pag.length+1),"Boleto sem juros",sj+"x de "+brl(ent/sj),"Total de "+brl(ent)+", sem nenhum acréscimo."]);
-  if (bn > 0 && bv > 0) pag.push(["Plano "+(pag.length+1),"Boleto parcelado",bn+"x de "+brl(bv),"Total de "+brl(bn*bv)+", sem pesar no caixa."]);
+  if (bn > 0 && bv > 0) pag.push(["Plano "+(pag.length+1),"Boleto parcelado",bn+"x de "+brl(bv),"Total de "+brl(bn*bv)+", sem pesar no bolso."]);
   const dem = num(d.valor_demanda) > 0 ? num(d.valor_demanda) : va+dm;
   return {D:Object.assign({}, d, {cliente:(d.cliente||"CLIENTE").toUpperCase().trim()}), v, va, dm, ent, ex, cen, pag, dem,
     p2e:num(d.p2_entrada), p2x:num(d.p2_exito)/100, fund:d.fundamentacao.split("\n").map(s => s.trim()).filter(Boolean),
@@ -253,7 +253,7 @@ const PAGES = [
   const lw = 430;
   let y = para(p,M,400,"Somos especialistas em demandas contra consórcios, atuando com eficiência e dedicação para garantir os seus direitos.",lw,"SB",15,C.tealD,21) - 10;
   y = para(p,M,y,"Nossa experiência nos permite oferecer soluções personalizadas para pessoas físicas e jurídicas que enfrentam problemas financeiros, fraudes ou abusos contratuais.",lw,"S",13,C.ink) - 10;
-  y = para(p,M,y,"Com uma equipe de advogados altamente qualificados, entendemos que quem nos procura já enfrentou problemas demais com o consórcio. Aqui você encontra tranquilidade e segurança para a sua empresa.",lw,"S",13,C.ink) - 18;
+  y = para(p,M,y,"Com uma equipe de advogados altamente qualificados, entendemos que quem nos procura já enfrentou problemas demais com o consórcio. Aqui você encontra tranquilidade e segurança para você.",lw,"S",13,C.ink) - 18;
   card(p,M,62,lw,64,C.soft,null);
   para(p,M+20,104,"Escritório referência nacional na defesa dos consumidores contra consórcios e bancos.",lw-40,"SB",13.5,C.tealD,18);
   const gx = M+lw+36, gw = (W-M-gx-16)/2, gh = 152;
@@ -284,13 +284,13 @@ const PAGES = [
   const cw = (W-2*M-24)/2; card(p,M,70,cw,360);
   p.text(M+24,396,"O que aconteceu","SB",16,C.tealD);
   let y = 360;
-  [["Prejuízo",brl(v)],["Empresas",D.empresas],["Promessa",D.tipo_fraude],["Tempo esperando",D.tempo_contratacao+" — e nada do prometido"]].forEach(([k,val]) => {
+  [["Prejuízo",brl(v)],["Administradoras",D.empresas],["Promessa",D.tipo_fraude],["Tempo esperando",D.tempo_contratacao+" — e nada do prometido"]].forEach(([k,val]) => {
     p.text(M+24,y,k.toUpperCase(),"SB",9.5,C.muted);
     y = para(p,M+24,y-18,val,cw-48,k==="Prejuízo"?"SB":"S",k==="Prejuízo"?15:13) - 12; });
   const x2 = M+cw+24; card(p,x2,70,cw,360,C.redbg,C.redln);
   p.text(x2+24,396,"O custo de deixar como está","SB",16,C.red);
   y = 358;
-  ["Capital de giro parado.","Parcelas continuam sendo cobradas por algo que não foi entregue.",
+  ["Dinheiro parado.","Parcelas continuam sendo cobradas por algo que não foi entregue.",
    "Sensação de ter sido enganado — e de que \"não há o que fazer\".","Cada mês sem agir dificulta a prova e beneficia quem lesou você.",
    "Tentar resolver sozinho com a administradora só gera mais demora."].forEach(t => { cross(p,x2+24,y); y = para(p,x2+46,y,t,cw-70) - 12; });
 },
