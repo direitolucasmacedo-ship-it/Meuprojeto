@@ -92,6 +92,7 @@ textarea{min-height:104px;resize:vertical}
         <div><label for="boleto_n">Boleto: nº de parcelas</label><input id="boleto_n" inputmode="numeric"></div>
         <div><label for="boleto_v">Valor da parcela (R$)</label><input id="boleto_v" inputmode="decimal"></div>
       </div>
+      <label for="sj_n">Boleto sem juros: até quantas vezes</label><input id="sj_n" inputmode="numeric" placeholder="Em branco: não mostra essa opção">
       <label for="cartao_n">Cartão: até quantas vezes (com taxas da operadora)</label><input id="cartao_n" inputmode="numeric" placeholder="Em branco: não mostra o cartão">
       <div class="row">
         <div><label for="prazo">Prazo para ajuizar</label><input id="prazo"></div>
@@ -117,7 +118,7 @@ textarea{min-height:104px;resize:vertical}
 const EXEMPLO = {cliente:"DINAMICA LOGÍSTICA E TRANSPORTES LTDA",data_reuniao:"30/11/2026",responsavel:"Dr. Rafael Silva",
   valor_prejuizo:"59.166,13",empresas:"ANCORA e EMBRACON Administradoras de Consórcio Ltda",tipo_fraude:"Promessa de contemplação em até 60 dias",
   tempo_contratacao:"1 ano e 4 meses",documentos:"Extratos de pagamento\nTestemunha\nConversas no WhatsApp\nE-mails",
-  fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",cartao_n:"12",exito:"30",
+  fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",sj_n:"3",cartao_n:"12",exito:"30",
   prazo:"até 10 dias úteis",validade:"07/12/2026 às 15:00h",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
 const CAMPOS = Object.keys(EXEMPLO);
 const DO_LEAD = ["cliente","valor_prejuizo","empresas","tipo_fraude","tempo_contratacao","documentos","valor_demanda","entrada","boleto_v"];
@@ -212,10 +213,11 @@ function calc(d){
   const v = num(d.valor_prejuizo), f = num(d.fator_atualizacao)/100, dm = num(d.dano_moral), ent = num(d.entrada), ex = num(d.exito)/100;
   const va = v*(1+f);
   const cen = [["Conservador","Restituição integral + correção e juros",va],["Provável","Restituição atualizada + dano moral",va+dm],["Máximo","Restituição em dobro + correção + dano moral",2*va+dm]];
-  const bn = Math.round(num(d.boleto_n)), bv = num(d.boleto_v), cn = Math.round(num(d.cartao_n));
+  const bn = Math.round(num(d.boleto_n)), bv = num(d.boleto_v), cn = Math.round(num(d.cartao_n)), sj = Math.round(num(d.sj_n));
   const pag = [];
   if (bn > 0 && bv > 0) pag.push(["Plano 1","Boleto parcelado",bn+"x de "+brl(bv),"Total de "+brl(bn*bv)+", sem pesar no caixa."]);
-  pag.push(["Plano "+(pag.length+1),"À vista",brl(ent),bn>0&&bv*bn>ent?"Economia de "+brl(bn*bv-ent)+" em relação ao parcelado.":"Pix ou boleto, na assinatura."]);
+  if (sj > 1 && ent > 0) pag.push(["Plano "+(pag.length+1),"Boleto sem juros",sj+"x de "+brl(ent/sj),"Total de "+brl(ent)+", sem nenhum acréscimo."]);
+  pag.push(["Plano "+(pag.length+1),"À vista",brl(ent),bn>0&&bv*bn>ent?"Economia de "+brl(bn*bv-ent)+" em relação ao boleto em "+bn+"x.":"Pix ou boleto, na assinatura."]);
   if (cn > 0) pag.push(["Plano "+(pag.length+1),"Cartão de crédito","até "+cn+"x","Com as taxas da operadora do cartão."]);
   const dem = num(d.valor_demanda) > 0 ? num(d.valor_demanda) : va+dm;
   return {D:Object.assign({}, d, {cliente:(d.cliente||"CLIENTE").toUpperCase().trim()}), v, va, dm, ent, ex, cen, pag, dem,
@@ -356,8 +358,8 @@ const PAGES = [
   pag.forEach(([t,dest,val,obs],i) => { const x = M+i*(cw+gap), hi = dest==="À vista";
     card(p,x,236,cw,160,hi?C.soft:C.white,hi?C.teal:C.line);
     p.circle(x+32,364,14,hi?C.gold:C.teal); p.text(x+32,359,String(i+1),"SB",13,C.white,"c");
-    p.text(x+56,359,dest,"SB",15,C.tealD);
-    p.text(x+22,302,val,"SB",28,C.tealD);
+    p.text(x+56,359,dest,"SB",Math.min(15,15*(cw-70)/p.width(dest,"SB",15)),C.tealD);
+    p.text(x+22,302,val,"SB",Math.min(28,28*(cw-44)/p.width(val,"SB",28)),C.tealD);
     para(p,x+22,272,obs,cw-44,"S",12,C.muted,15);
     if (i<n-1) p.text(x+cw+gap/2,312,"ou","SB",11,C.gold,"c"); });
   card(p,M,60,W-2*M,156,C.tealD,null);
