@@ -288,7 +288,7 @@ const PAGES = [
   p.text(M,410,"HOJE","SB",11,C.red); p.text(M+bw+70,410,"O QUE BUSCAREMOS E OFERECEMOS","SB",11,C.green);
   let y = 368;
   [["Dinheiro perdido e dado como prejuízo","Valor restituído com correção e juros"],["Parcelas sendo cobradas sem contrapartida","Pedido para suspender cobranças indevidas"],
-   ["Você correndo atrás da administradora","Nós cuidamos de tudo; você só acompanha"],["Incerteza sobre seus direitos","Estratégia clara, com base nas provas que você já tem"],
+   ["Você correndo atrás da administradora","Negociamos com a administradora por você"],["Incerteza sobre seus direitos","Estratégia clara, com base nas provas que você já tem"],
    ["Sentimento de ter sido enganado","Responsabilização de quem prometeu e não cumpriu"]].forEach(([a,b]) => {
     card(p,M,y-16,bw,46); cross(p,M+16,y+2); p.text(M+38,y+2,a,"S",13,C.ink);
     const ax = M+bw+22; p.line(ax-10,y+7,ax+4,y+7,C.gold,2); p.poly([[ax,y+13],[ax+18,y+7],[ax,y+1]],C.gold);
@@ -326,14 +326,18 @@ const PAGES = [
   para(p,M+24,70,"O líquido já desconta os honorários iniciais e de êxito. Valores estimados e ilustrativos; o resultado depende da análise judicial e não pode ser garantido.",W-2*M-48,"S",10,C.muted,13);
 },
 (p,K) => { const {D} = K; base(p,D,6,"Tudo o que você recebe","A oferta completa");
-  const cw = (W-2*M-24)/2;
+  const cw = (W-2*M-40)/3, ch = 96;
   [["Advogado especialista","Um advogado especialista conduzirá seu caso do início ao fim."],["Cálculo completo do prejuízo","Valores atualizados com correção, juros e pedido em dobro."],
-   ["Organização das provas","Todas as provas estruturadas a favor da sua tese."],["Ação judicial completa","Petição protocolada em "+D.prazo+" após os documentos."],
+   ["Organização das provas","Todas as provas estruturadas a favor da sua tese."],
+   ["Resolução administrativa","Negociação estratégica direto com a administradora, pela via mais rápida."],
+   ["Ação judicial completa","Quando necessária, petição protocolada em "+D.prazo+" após os documentos."],
    ["Pedido de urgência","Quando cabível, pedido para suspender cobranças indevidas."],["Acompanhamento até o fim","Audiências, recursos e cumprimento de sentença inclusos."],
    ["Relatório de andamento","Atualização ativa do seu processo, sem você precisar perguntar."],["Canal direto no WhatsApp","Dúvidas respondidas pela equipe que conhece o seu caso."]].forEach(([t,d],i) => {
-    const x = M+(i%2)*(cw+24), y = 382-Math.floor(i/2)*80;
-    card(p,x,y-34,cw,66); p.circle(x+30,y-1,14,C.teal); p.text(x+30,y-6,String(i+1),"SB",13,C.white,"c");
-    p.text(x+56,y+6,t,"SB",14,C.tealD); p.text(x+56,y-14,d,"S",11.5,C.muted); });
+    const x = M+(i%3)*(cw+20), top = 412-Math.floor(i/3)*(ch+12), hi = i===3;
+    card(p,x,top-ch,cw,ch,hi?C.soft:C.white,hi?C.teal:C.line);
+    p.circle(x+30,top-30,13,hi?C.gold:C.teal); p.text(x+30,top-35,String(i+1),"SB",12,C.white,"c");
+    p.text(x+52,top-35,t,"SB",13.5,C.tealD);
+    para(p,x+20,top-60,d,cw-40,"S",11.5,C.muted,15); });
 },
 (p,K) => { const {D,v,ent,ex,pag} = K; base(p,D,0,"Planos de investimento","Honorários iniciais e de êxito");
   p.text(M,410,"HONORÁRIOS INICIAIS","SB",10.5,C.muted);
@@ -363,7 +367,7 @@ const PAGES = [
 (p,K) => { const {D} = K; base(p,D,9,"Próximos passos","Como começamos hoje");
   const sw = (W-2*M-60)/4;
   [["Aceite da proposta","Assinatura digital do contrato e escolha do plano, ainda nesta reunião."],["Envio dos documentos","Extratos, prints de WhatsApp, e-mails e contrato do consórcio."],
-   ["Ação protocolada","Em "+D.prazo+", seu processo já está na Justiça."],["Acompanhamento","Você recebe atualizações até o dinheiro voltar."]].forEach(([t,d],i) => {
+   ["Atuação estratégica","Negociação direta com a administradora e, quando necessário, ação judicial em "+D.prazo+"."],["Acompanhamento","Você recebe atualizações até o dinheiro voltar."]].forEach(([t,d],i) => {
     const x = M+i*(sw+20);
     if (i<3) p.line(x+64,380,x+sw+50,380,C.line,2);
     p.circle(x+32,380,26,i?C.teal:C.gold); p.text(x+32,372,String(i+1),"SB",22,C.white,"c");
