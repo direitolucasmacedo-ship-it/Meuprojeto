@@ -73,6 +73,7 @@ textarea{min-height:104px;resize:vertical}
       <label for="tipo_fraude">Tipo de fraude / promessa</label><input id="tipo_fraude">
       <label for="tempo_contratacao">Tempo desde a contratação</label><input id="tempo_contratacao">
       <label for="documentos">Documentação disponível (um por linha)</label><textarea id="documentos"></textarea>
+      <label for="fundamentacao">Fundamentação do caso (um parágrafo por linha)</label><textarea id="fundamentacao" style="min-height:160px"></textarea>
     </fieldset>
     <fieldset>
       <legend>Estimativa de recuperação</legend>
@@ -91,6 +92,10 @@ textarea{min-height:104px;resize:vertical}
       <div class="row">
         <div><label for="boleto_n">Boleto: nº de parcelas</label><input id="boleto_n" inputmode="numeric"></div>
         <div><label for="boleto_v">Valor da parcela (R$)</label><input id="boleto_v" inputmode="decimal"></div>
+      </div>
+      <div class="row">
+        <div><label for="p2_entrada">Plano 2: iniciais à vista (R$)</label><input id="p2_entrada" inputmode="decimal" placeholder="Em branco: só um plano"></div>
+        <div><label for="p2_exito">Plano 2: êxito (%)</label><input id="p2_exito" inputmode="decimal"></div>
       </div>
       <label for="sj_n">Boleto sem juros: até quantas vezes</label><input id="sj_n" inputmode="numeric" placeholder="Em branco: não mostra essa opção">
       <label for="cartao_n">Cartão: até quantas vezes (com taxas da operadora)</label><input id="cartao_n" inputmode="numeric" placeholder="Em branco: não mostra o cartão">
@@ -118,6 +123,7 @@ textarea{min-height:104px;resize:vertical}
 const EXEMPLO = {cliente:"DINAMICA LOGÍSTICA E TRANSPORTES LTDA",data_reuniao:"30/11/2026",responsavel:"Dr. Rafael Silva",
   valor_prejuizo:"59.166,13",empresas:"ANCORA e EMBRACON Administradoras de Consórcio Ltda",tipo_fraude:"Promessa de contemplação em até 60 dias",
   tempo_contratacao:"1 ano e 4 meses",documentos:"Extratos de pagamento\nTestemunha\nConversas no WhatsApp\nE-mails",
+  fundamentacao:"A empresa aderiu a cotas de consórcio após receber do representante a promessa de contemplação em até 60 dias, condição que foi decisiva para a contratação. Passado mais de um ano, a contemplação não ocorreu e a empresa segue pagando parcelas de um bem que não recebeu.\nConsórcio depende de sorteio ou lance: prometer contemplação em prazo certo é informação enganosa, que vicia a vontade de quem contrata. As administradoras respondem pelos atos de quem vende em seu nome, e as conversas de WhatsApp, os e-mails, os extratos e a testemunha comprovam a promessa feita.\nPor isso é possível buscar a anulação do contrato, a devolução integral dos valores pagos, com correção e juros, a restituição em dobro do que foi cobrado indevidamente e indenização por dano moral.",p2_entrada:"2.990,00",p2_exito:"20",
   fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",sj_n:"3",cartao_n:"12",exito:"30",
   prazo:"até 10 dias úteis",validade:"07/12/2026 às 15:00h",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
 const CAMPOS = Object.keys(EXEMPLO);
@@ -221,6 +227,7 @@ function calc(d){
   if (bn > 0 && bv > 0) pag.push(["Plano "+(pag.length+1),"Boleto parcelado",bn+"x de "+brl(bv),"Total de "+brl(bn*bv)+", sem pesar no caixa."]);
   const dem = num(d.valor_demanda) > 0 ? num(d.valor_demanda) : va+dm;
   return {D:Object.assign({}, d, {cliente:(d.cliente||"CLIENTE").toUpperCase().trim()}), v, va, dm, ent, ex, cen, pag, dem,
+    p2e:num(d.p2_entrada), p2x:num(d.p2_exito)/100, fund:d.fundamentacao.split("\n").map(s => s.trim()).filter(Boolean),
     docs:d.documentos.split("\n").map(s => s.trim()).filter(Boolean)};
 }
 
@@ -233,7 +240,9 @@ const PAGES = [
   p.text(M,214,"Com estratégia, prova e prazo.","S",28,C.pale);
   p.text(M,150,"Preparado para","S",11,C.sub2);
   para(p,M,128,D.cliente,W*.62-M-30,"SB",16,C.white,20);
-  p.text(M,82,"Responsável: "+D.responsavel+"   •   "+D.data_reuniao,"S",11,C.pale);
+  p.line(M,98,W*.62-40,98,C.dkline,.8);
+  [["DATA",D.data_reuniao],["PROPOSTA VÁLIDA ATÉ",D.validade],["RESPONSÁVEL PELA REUNIÃO",D.responsavel]].forEach(([l,v2],i) => {
+    const x = M+i*150; p.text(x,74,l,"SB",8.5,C.gold); p.text(x,56,v2,"SB",11.5,C.white); });
   p.text(W*.62+40,330,"VALOR EM JOGO","SB",11,C.gold);
   p.text(W*.62+40,290,brl(v),"SB",34,C.white);
   para(p,W*.62+40,255,"pagos com base em uma promessa que nunca foi cumprida.",W*.38-80,"S",13,C.pale2);
@@ -261,14 +270,14 @@ const PAGES = [
 (p,K) => { base(p,K.D,0,"Nossos diferenciais","Por que a Ferreira Silva");
   const cw = (W-2*M-40)/3, ch = 150;
   [["100% digital","Atendimento de alta qualidade com apenas um toque no celular, em qualquer lugar do Brasil."],
-   ["Entregamos resultados","Clientes em todo o país. Não medimos esforços para trazer a melhor solução para o seu problema."],
-   ["Atendimento personalizado","Você nunca será apenas mais um cliente. Cada história importa e é tratada de forma humana."],
-   ["Acompanhamento integral","Não deixamos você sozinho: estamos ao seu lado até o fim do processo."],
-   ["Equipe especializada","Atuação concentrada em demandas contra bancos e consórcios. Foco total no seu tipo de caso."],
+   ["Foco em resultado","Seu caso não é \"mais um\": leitura técnica do contrato e das provas, buscando a solução mais vantajosa."],
+   ["Transparência real","Atualizações objetivas em cada etapa: o que está sendo feito, por quê e qual o próximo passo."],
+   ["Do início ao recebimento","Cuidamos de tudo até a resolução final, com postura firme para evitar o \"empurra-empurra\"."],
+   ["Especialização em consórcios","Atuação concentrada em demandas contra administradoras de consórcio. Foco total no seu tipo de caso."],
    ["Direto no WhatsApp","Fale com alguém da nossa equipe pelo "+K.D.whatsapp+". Você não fica com nenhuma dúvida."]].forEach(([t,d],i) => {
     const x = M+(i%3)*(cw+20), y = 262-Math.floor(i/3)*(ch+18);
     card(p,x,y,cw,ch); check(p,x+20,y+ch-34,C.teal,16);
-    p.text(x+46,y+ch-34,t,"SB",15,C.tealD);
+    p.text(x+46,y+ch-34,t,"SB",Math.min(15,15*(cw-66)/p.width(t,"SB",15)),C.tealD);
     para(p,x+20,y+ch-62,d,cw-40,"S",12,C.muted,16); });
 },
 (p,K) => { const {D,v} = K; base(p,D,2,"Onde você está hoje","O problema");
@@ -309,6 +318,19 @@ const PAGES = [
   p.text(M+24,72,"Valor estimado da demanda","S",13,C.pale);
   p.text(M+200,70,brl(K.dem),"SB",24,C.mint);
   p.text(W-M-24,72,"Caso alinhado com outros em que já tivemos sucesso.","SB",13,C.white,"r");
+},
+(p,K) => { const {D,v,dm,dem} = K; base(p,D,0,"Análise do seu caso","Fundamentação");
+  const lw = 300; card(p,M,120,lw,300);
+  let y = 392;
+  [["TIPO DE DEMANDA",D.tipo_fraude],["ADMINISTRADORAS",D.empresas],["VALOR DO PREJUÍZO",brl(v)],["ESTIMATIVA DE DANOS MORAIS",brl(dm)]].forEach(([l,t]) => {
+    p.text(M+22,y,l,"SB",9,C.muted); y = para(p,M+22,y-17,t,lw-44,"SB",13,C.tealD,17) - 14; });
+  const rx = M+lw+28, rw = W-M-rx;
+  p.text(rx,404,"FUNDAMENTAÇÃO","SB",10,C.gold);
+  let fy = 382; const lines = []; K.fund.forEach(par => { split(p,par,"S",12,rw).forEach(l => lines.push(l)); lines.push(""); });
+  lines.slice(0,17).forEach(l => { if (l) p.text(rx,fy,l,"S",12,C.ink); fy -= l ? 16 : 8; });
+  card(p,M,50,W-2*M,54,C.tealD,null);
+  p.text(M+24,72,"VALOR ESTIMADO DOS PEDIDOS","SB",11,C.gold);
+  p.text(W-M-24,68,brl(dem),"SB",24,C.mint,"r");
 },
 (p,K) => { base(p,K.D,0,"Casos semelhantes ao seu","Decisões com a mesma tese");
   card(p,M,100,W-2*M,320,C.soft,null);
@@ -352,7 +374,29 @@ const PAGES = [
     p.text(x+52,top-35,t,"SB",13.5,C.tealD);
     para(p,x+20,top-60,d,cw-40,"S",11.5,C.muted,15); });
 },
-(p,K) => { const {D,v,ent,ex,pag} = K; base(p,D,0,"Planos de investimento","Honorários iniciais e de êxito");
+(p,K) => { const {D,v,ent,ex,pag,p2e,p2x,dem} = K; base(p,D,0,"Planos de investimento","Honorários iniciais e de êxito");
+  if (p2e > 0 && p2x > 0){
+    const tw = (W-2*M-60)/2;
+    [["PLANO 1","Menor investimento inicial",ent,ex],["PLANO 2","Menor percentual de êxito",p2e,p2x]].forEach(([n,sub,e,x2],i) => {
+      const x = M+i*(tw+60); card(p,x,222,tw,192,i?C.white:C.soft,C.teal);
+      p.text(x+tw/2,388,n,"SB",13,C.gold,"c"); p.text(x+tw/2,370,sub,"S",12,C.muted,"c");
+      p.text(x+tw/2,344,"HONORÁRIOS INICIAIS","SB",9,C.muted,"c");
+      p.text(x+tw/2,314,brl(e),"SB",28,C.tealD,"c");
+      p.line(x+40,296,x+tw-40,296,C.line,.8);
+      p.text(x+tw/2,276,"+ ÊXITO","SB",9,C.muted,"c");
+      p.text(x+tw/2,240,dec(x2*100,0)+"%","SB",32,C.teal,"c"); });
+    p.text(W/2,312,"ou","SB",13,C.gold,"c");
+    const lo = Math.min(ex,p2x), hi2 = Math.max(ex,p2x);
+    p.text(W/2,196,"Entre "+dec(lo*100,0)+"% e "+dec(hi2*100,0)+"% de êxito, a diferença sobre os "+brl(dem)+" estimados é de "+brl(dem*(hi2-lo))+".","SB",13,C.tealD,"c");
+    p.text(M,164,"FORMAS DE PAGAMENTO DOS HONORÁRIOS INICIAIS","SB",9.5,C.muted);
+    const n = pag.length, cw = (W-2*M-12*(n-1))/n;
+    pag.forEach(([t,dest,val,obs],i) => { const x = M+i*(cw+12); card(p,x,84,cw,66);
+      p.text(x+16,128,dest,"SB",12.5,C.tealD);
+      const v2 = dest==="À vista" ? "Pix ou boleto" : dest==="Boleto parcelado" ? val+" (Plano 1)" : dest==="Boleto sem juros" ? val.replace(/ de .*/,"")+" sem acréscimo" : val+", com taxas";
+      p.text(x+16,106,v2,"S",11,C.muted); });
+    p.text(M,60,"Os honorários de êxito são devidos apenas em caso de sucesso da demanda. Proposta válida até "+D.validade+".","S",10.5,C.muted);
+    return;
+  }
   p.text(M,410,"HONORÁRIOS INICIAIS","SB",10.5,C.muted);
   const n = pag.length, gap = 20, cw = (W-2*M-gap*(n-1))/n;
   pag.forEach(([t,dest,val,obs],i) => { const x = M+i*(cw+gap), hi = dest==="À vista";
@@ -390,7 +434,7 @@ const PAGES = [
   p.text(W/2,116,"Proposta válida até "+D.validade+".","S",14,C.gold,"c");
   p.text(W/2,86,D.responsavel+"   •   WhatsApp "+D.whatsapp+"   •   "+D.email+"   •   "+D.site,"S",11.5,C.pale,"c");
 }];
-const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Casos semelhantes","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
+const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Análise do seu caso","Casos semelhantes","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
 
 $("hdrlogo").innerHTML = LOGO.map(pl => '<polygon fill="#fff" points="'+pl.map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>').join('');
 const holder = $("slides");
