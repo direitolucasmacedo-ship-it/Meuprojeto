@@ -285,7 +285,7 @@ const PAGES = [
 },
 (p,K) => { base(p,K.D,3,"A transformação que entregamos","Antes e depois");
   const bw = (W-2*M-70)/2;
-  p.text(M,410,"HOJE","SB",11,C.red); p.text(M+bw+70,410,"COM A FERREIRA SILVA","SB",11,C.green);
+  p.text(M,410,"HOJE","SB",11,C.red); p.text(M+bw+70,410,"O QUE BUSCAREMOS E OFERECEMOS","SB",11,C.green);
   let y = 368;
   [["Dinheiro perdido e dado como prejuízo","Valor restituído com correção e juros"],["Parcelas sendo cobradas sem contrapartida","Pedido para suspender cobranças indevidas"],
    ["Você correndo atrás da administradora","Nós cuidamos de tudo; você só acompanha"],["Incerteza sobre seus direitos","Estratégia clara, com base nas provas que você já tem"],
@@ -327,7 +327,7 @@ const PAGES = [
 },
 (p,K) => { const {D} = K; base(p,D,6,"Tudo o que você recebe","A oferta completa");
   const cw = (W-2*M-24)/2;
-  [["Advogado responsável dedicado",D.responsavel+" conduz seu caso do início ao fim."],["Cálculo completo do prejuízo","Valores atualizados com correção, juros e pedido em dobro."],
+  [["Advogado especialista","Um advogado especialista conduzirá seu caso do início ao fim."],["Cálculo completo do prejuízo","Valores atualizados com correção, juros e pedido em dobro."],
    ["Organização das provas","Todas as provas estruturadas a favor da sua tese."],["Ação judicial completa","Petição protocolada em "+D.prazo+" após os documentos."],
    ["Pedido de urgência","Quando cabível, pedido para suspender cobranças indevidas."],["Acompanhamento até o fim","Audiências, recursos e cumprimento de sentença inclusos."],
    ["Relatório de andamento","Atualização ativa do seu processo, sem você precisar perguntar."],["Canal direto no WhatsApp","Dúvidas respondidas pela equipe que conhece o seu caso."]].forEach(([t,d],i) => {
