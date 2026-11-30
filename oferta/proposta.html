@@ -249,81 +249,32 @@ const PAGES = [
   p.text(W*.62+40,78,"WhatsApp "+D.whatsapp,"SB",11,C.white);
   p.text(W*.62+40,60,D.site,"S",11,C.pale);
 },
-(p,K) => { base(p,K.D,0,"Quem somos","Especialistas em consórcios");
-  const lw = 430;
-  let y = para(p,M,400,"Somos especialistas em demandas contra consórcios, atuando com eficiência e dedicação para garantir os seus direitos.",lw,"SB",15,C.tealD,21) - 10;
-  y = para(p,M,y,"Nossa experiência nos permite oferecer soluções personalizadas para pessoas físicas e jurídicas que enfrentam problemas financeiros, fraudes ou abusos contratuais.",lw,"S",13,C.ink) - 10;
-  y = para(p,M,y,"Com uma equipe de advogados altamente qualificados, entendemos que quem nos procura já enfrentou problemas demais com o consórcio. Aqui você encontra tranquilidade e segurança para você.",lw,"S",13,C.ink) - 18;
-  card(p,M,62,lw,64,C.soft,null);
-  para(p,M+20,104,"Escritório referência nacional na defesa dos consumidores contra consórcios e bancos.",lw-40,"SB",13.5,C.tealD,18);
-  const gx = M+lw+36, gw = (W-M-gx-16)/2, gh = 152;
+(p,K) => { base(p,K.D,0,"O escritório","Especialistas em consórcios");
+  const sw = (W-2*M-36)/4;
   [["+800","processos acompanhados"],["+800","clientes satisfeitos"],["+5 milhões","em valores recuperados"],["5,0","avaliação no Google"]].forEach(([n,l],i) => {
-    const x = gx+(i%2)*(gw+16), yy = 62+(i<2?gh+16:0);
-    card(p,x,yy,gw,gh,i===2?C.tealD:C.white,i===2?null:C.line);
-    p.text(x+22,yy+gh-56,n,"SB",i===2?26:36,i===2?C.white:C.tealD);
-    p.text(x+22,yy+gh-82,l,"S",13,i===2?C.pale:C.muted);
-    if (i===3) for (let s=0;s<5;s++){ const cx=x+30+s*24, cy=yy+34, pts=[];
-      for (let k=0;k<10;k++){ const r=k%2?4.4:10, a=Math.PI/2+k*Math.PI/5; pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); }
-      p.poly(pts,C.gold); }
-  });
+    const x = M+i*(sw+12), hi = i===2; card(p,x,334,sw,82,hi?C.tealD:C.white,hi?null:C.line);
+    p.text(x+18,380,n,"SB",26,hi?C.white:C.tealD); p.text(x+18,354,l,"S",11.5,hi?C.pale:C.muted);
+    if (i===3) for (let s2=0;s2<5;s2++){ const cx=x+sw-96+s2*17, cy=386, pts=[];
+      for (let k=0;k<10;k++){ const r=k%2?3.2:7, a=Math.PI/2+k*Math.PI/5; pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); }
+      p.poly(pts,C.gold); } });
+  p.text(M,306,"Especialistas em demandas contra consórcios, com atendimento personalizado para pessoas físicas e jurídicas.","SB",13.5,C.tealD);
+  const cw = (W-2*M-24)/3, ch = 84;
+  [["100% digital","Atendimento completo pelo celular, de qualquer lugar."],
+   ["Foco em resultado","Seu caso não é \"mais um\": análise técnica do contrato e das provas."],
+   ["Transparência real","Atualizações objetivas em cada etapa do caso."],
+   ["Do início ao recebimento","Cuidamos de tudo, sem \"empurra-empurra\"."],
+   ["Equipe especializada","Atuação concentrada em demandas contra consórcios."],
+   ["Direto no WhatsApp","Fale com a nossa equipe pelo "+K.D.whatsapp+"."]].forEach(([t,d],i) => {
+    const x = M+(i%3)*(cw+12), top = 284-Math.floor(i/3)*(ch+12);
+    card(p,x,top-ch,cw,ch); check(p,x+18,top-30,C.teal,14);
+    p.text(x+40,top-30,t,"SB",13.5,C.tealD);
+    para(p,x+18,top-54,d,cw-36,"S",11.5,C.muted,15); });
 },
-(p,K) => { base(p,K.D,0,"Nossos diferenciais","Por que a Ferreira Silva");
-  const cw = (W-2*M-40)/3, ch = 150;
-  [["100% digital","Atendimento de alta qualidade com apenas um toque no celular, em qualquer lugar do Brasil."],
-   ["Foco em resultado","Seu caso não é \"mais um\": leitura técnica do contrato e das provas, buscando a solução mais vantajosa."],
-   ["Transparência real","Atualizações objetivas em cada etapa: o que está sendo feito, por quê e qual o próximo passo."],
-   ["Do início ao recebimento","Cuidamos de tudo até a resolução final, com postura firme para evitar o \"empurra-empurra\"."],
-   ["Equipe especializada","Atuação concentrada em demandas contra consórcios. Foco total no seu tipo de caso."],
-   ["Direto no WhatsApp","Fale com alguém da nossa equipe pelo "+K.D.whatsapp+". Você não fica com nenhuma dúvida."]].forEach(([t,d],i) => {
-    const x = M+(i%3)*(cw+20), y = 262-Math.floor(i/3)*(ch+18);
-    card(p,x,y,cw,ch); check(p,x+20,y+ch-34,C.teal,16);
-    p.text(x+46,y+ch-34,t,"SB",Math.min(15,15*(cw-66)/p.width(t,"SB",15)),C.tealD);
-    para(p,x+20,y+ch-62,d,cw-40,"S",12,C.muted,16); });
-},
-(p,K) => { const {D,v} = K; base(p,D,2,"Onde você está hoje","O problema");
-  const cw = (W-2*M-24)/2; card(p,M,70,cw,360);
-  p.text(M+24,396,"O que aconteceu","SB",16,C.tealD);
-  let y = 360;
-  [["Prejuízo",brl(v)],["Administradoras",D.empresas],["Promessa",D.tipo_fraude],["Tempo esperando",D.tempo_contratacao+" — e nada do prometido"]].forEach(([k,val]) => {
-    p.text(M+24,y,k.toUpperCase(),"SB",9.5,C.muted);
-    y = para(p,M+24,y-18,val,cw-48,k==="Prejuízo"?"SB":"S",k==="Prejuízo"?15:13) - 12; });
-  const x2 = M+cw+24; card(p,x2,70,cw,360,C.redbg,C.redln);
-  p.text(x2+24,396,"O custo de deixar como está","SB",16,C.red);
-  y = 358;
-  ["Dinheiro parado.","Parcelas continuam sendo cobradas por algo que não foi entregue.",
-   "Sensação de ter sido enganado — e de que \"não há o que fazer\".","Cada mês sem agir dificulta a prova e beneficia quem lesou você.",
-   "Tentar resolver sozinho com a administradora só gera mais demora."].forEach(t => { cross(p,x2+24,y); y = para(p,x2+46,y,t,cw-70) - 12; });
-},
-(p,K) => { base(p,K.D,3,"A transformação que entregamos","Antes e depois");
-  const bw = (W-2*M-70)/2;
-  p.text(M,410,"HOJE","SB",11,C.red); p.text(M+bw+70,410,"O QUE BUSCAREMOS E OFERECEMOS","SB",11,C.green);
-  let y = 368;
-  [["Dinheiro perdido e dado como prejuízo","Valor restituído com correção e juros"],["Parcelas sendo cobradas sem contrapartida","Pedido para suspender cobranças indevidas"],
-   ["Você correndo atrás da administradora","Negociamos com a administradora por você"],["Incerteza sobre seus direitos","Estratégia clara, com base nas provas que você já tem"],
-   ["Sentimento de ter sido enganado","Responsabilização de quem prometeu e não cumpriu"]].forEach(([a,b]) => {
-    card(p,M,y-16,bw,46); cross(p,M+16,y+2); p.text(M+38,y+2,a,"S",13,C.ink);
-    const ax = M+bw+22; p.line(ax-10,y+7,ax+4,y+7,C.gold,2); p.poly([[ax,y+13],[ax+18,y+7],[ax,y+1]],C.gold);
-    card(p,M+bw+70,y-16,bw,46,C.soft,null); check(p,M+bw+86,y+2); p.text(M+bw+108,y+2,b,"SB",13,C.tealD);
-    y -= 60; });
-},
-(p,K) => { base(p,K.D,4,"Por que o seu caso é forte","Diagnóstico da análise preliminar");
-  const cw = (W-2*M-40)/3;
-  [["Provas que você já tem",K.docs],["Pontos relevantes",["Indícios claros de fraude na venda","Documentos que fortalecem a tese","Jurisprudência favorável","Chances reais de recuperação do prejuízo"]],
-   ["O que pode ser pedido",["Recuperação integral dos valores, corrigidos","Recuperação dos valores em dobro, corrigidos","Indenização por dano moral"]]].forEach(([t,items],i) => {
-    const x = M+i*(cw+20); card(p,x,120,cw,300);
-    p.rrect(x,380,cw,40,10,C.teal,null); p.rect(x,380,cw,12,C.teal);
-    p.text(x+18,394,t,"SB",14,C.white);
-    let y = 350; items.slice(0,7).forEach(it => { check(p,x+18,y,C.teal); y = para(p,x+40,y,it,cw-56) - 14; }); });
-  card(p,M,50,W-2*M,56,C.tealD,null);
-  p.text(M+24,72,"Valor estimado da demanda","S",13,C.pale);
-  p.text(M+200,70,brl(K.dem),"SB",24,C.mint);
-  p.text(W-M-24,72,"Caso alinhado com outros em que já tivemos sucesso.","SB",13,C.white,"r");
-},
-(p,K) => { const {D,v,dm,dem} = K; base(p,D,0,"Análise do seu caso","Fundamentação");
+(p,K) => { const {D,v,dm,dem} = K; base(p,D,0,"Análise do seu caso","Diagnóstico e fundamentação");
   const lw = 300; card(p,M,120,lw,300);
   let y = 392;
-  [["TIPO DE DEMANDA",D.tipo_fraude],["ADMINISTRADORAS",D.empresas],["VALOR DO PREJUÍZO",brl(v)],["ESTIMATIVA DE DANOS MORAIS",brl(dm)]].forEach(([l,t]) => {
-    p.text(M+22,y,l,"SB",9,C.muted); y = para(p,M+22,y-17,t,lw-44,"SB",13,C.tealD,17) - 14; });
+  [["TIPO DE DEMANDA",D.tipo_fraude],["ADMINISTRADORAS",D.empresas],["VALOR DO PREJUÍZO",brl(v)],["ESTIMATIVA DE DANOS MORAIS",brl(dm)],["PROVAS DISPONÍVEIS",K.docs.join(", ")]].forEach(([l,t]) => {
+    p.text(M+22,y,l,"SB",9,C.muted); y = para(p,M+22,y-17,t,lw-44,"SB",12.5,C.tealD,16) - 13; });
   const rx = M+lw+28, rw = W-M-rx;
   p.text(rx,404,"FUNDAMENTAÇÃO","SB",10,C.gold);
   let fy = 382; const lines = []; K.fund.forEach(par => { split(p,par,"S",12,rw).forEach(l => lines.push(l)); lines.push(""); });
@@ -360,19 +311,12 @@ const PAGES = [
   if (ent>0) p.text(M+24,90,"No cenário provável, cada R$ 1 investido nos honorários iniciais retorna "+brl(lq/ent)+" líquidos para você.","SB",12.5,C.green);
   para(p,M+24,70,"O líquido já desconta os honorários de êxito. Valores estimados e ilustrativos; o resultado depende da análise judicial e não pode ser garantido.",W-2*M-48,"S",10,C.muted,13);
 },
-(p,K) => { const {D} = K; base(p,D,6,"Tudo o que você recebe","A oferta completa");
-  const cw = (W-2*M-40)/3, ch = 96;
-  [["Advogado especialista","Um advogado especialista conduzirá seu caso do início ao fim."],["Cálculo completo do prejuízo","Valores atualizados com correção, juros e pedido em dobro."],
-   ["Organização das provas","Todas as provas estruturadas a favor da sua tese."],
-   ["Resolução administrativa","Negociação estratégica direto com a administradora, pela via mais rápida."],
-   ["Ação judicial completa","Quando necessária, petição protocolada em "+D.prazo+" após os documentos."],
-   ["Pedido de urgência","Quando cabível, pedido para suspender cobranças indevidas."],["Acompanhamento até o fim","Audiências, recursos e cumprimento de sentença inclusos."],
-   ["Relatório de andamento","Atualização ativa do seu processo, sem você precisar perguntar."],["Canal direto no WhatsApp","Dúvidas respondidas pela equipe que conhece o seu caso."]].forEach(([t,d],i) => {
-    const x = M+(i%3)*(cw+20), top = 412-Math.floor(i/3)*(ch+12), hi = false;
-    card(p,x,top-ch,cw,ch,hi?C.soft:C.white,hi?C.teal:C.line);
-    p.circle(x+30,top-30,13,hi?C.gold:C.teal); p.text(x+30,top-35,String(i+1),"SB",12,C.white,"c");
-    p.text(x+52,top-35,t,"SB",13.5,C.tealD);
-    para(p,x+20,top-60,d,cw-40,"S",11.5,C.muted,15); });
+(p,K) => { base(p,K.D,8,"Por que agir agora","Urgência");
+  let y = 400;
+  [["Prazos legais correm","O direito de cobrar judicialmente não é eterno. Cada mês conta."],["Provas se perdem","Conversas são apagadas, vendedores saem da empresa, testemunhas esquecem."],
+   ["O prejuízo continua","Enquanto nada é feito, o dinheiro segue parado e as cobranças continuam."],["Quem age primeiro sai na frente","Administradoras com muitos processos priorizam acordos com quem já está na Justiça."]].forEach(([t,d]) => {
+    card(p,M,y-30,W-2*M,62); p.rect(M,y-30,6,62,C.gold);
+    p.text(M+28,y+8,t,"SB",16,C.tealD); p.text(M+28,y-14,d,"S",13,C.muted); y -= 78; });
 },
 (p,K) => { const {D,v,ent,ex,pag,p2e,p2x,dem} = K; base(p,D,0,"Planos de investimento","Honorários iniciais e de êxito");
   if (p2e > 0 && p2x > 0){
@@ -414,27 +358,20 @@ const PAGES = [
   if (v>0) para(p,M+568,170,"Os honorários iniciais à vista equivalem a apenas "+dec(ent/v*100)+"% do valor que você já perdeu ("+brl(v)+").",W-2*M-600,"SI",13,C.gold,18);
   p.text(M+568,84,"Proposta válida até "+D.validade+".","SB",12,C.white);
 },
-(p,K) => { base(p,K.D,8,"Por que agir agora","Urgência");
-  let y = 400;
-  [["Prazos legais correm","O direito de cobrar judicialmente não é eterno. Cada mês conta."],["Provas se perdem","Conversas são apagadas, vendedores saem da empresa, testemunhas esquecem."],
-   ["O prejuízo continua","Enquanto nada é feito, o dinheiro segue parado e as cobranças continuam."],["Quem age primeiro sai na frente","Administradoras com muitos processos priorizam acordos com quem já está na Justiça."]].forEach(([t,d]) => {
-    card(p,M,y-30,W-2*M,62); p.rect(M,y-30,6,62,C.gold);
-    p.text(M+28,y+8,t,"SB",16,C.tealD); p.text(M+28,y-14,d,"S",13,C.muted); y -= 78; });
-},
-(p,K) => { const {D} = K; base(p,D,9,"Próximos passos","Como começamos hoje");
+(p,K) => { const {D} = K; base(p,D,0,"Próximos passos","Como começamos hoje");
   const sw = (W-2*M-60)/4;
   [["Aceite da proposta","Assinatura digital do contrato e escolha do plano, ainda nesta reunião."],["Envio dos documentos","Extratos, prints de WhatsApp, e-mails e contrato do consórcio."],
    ["Atuação estratégica","Negociação direta com a administradora e, quando necessário, ação judicial em "+D.prazo+"."],["Acompanhamento","Você recebe atualizações até o dinheiro voltar."]].forEach(([t,d],i) => {
     const x = M+i*(sw+20);
-    if (i<3) p.line(x+64,380,x+sw+50,380,C.line,2);
-    p.circle(x+32,380,26,i?C.teal:C.gold); p.text(x+32,372,String(i+1),"SB",22,C.white,"c");
-    p.text(x,326,t,"SB",15,C.tealD); para(p,x,304,d,sw-6,"S",12,C.muted); });
-  card(p,M,60,W-2*M,130,C.tealD,null);
-  p.text(W/2,148,"Vamos recuperar o que é seu?","SB",28,C.white,"c");
-  p.text(W/2,116,"Proposta válida até "+D.validade+".","S",14,C.gold,"c");
-  p.text(W/2,86,D.responsavel+"   •   WhatsApp "+D.whatsapp+"   •   "+D.email+"   •   "+D.site,"S",11.5,C.pale,"c");
+    if (i<3) p.line(x+64,390,x+sw+50,390,C.line,2);
+    p.circle(x+32,390,26,i?C.teal:C.gold); p.text(x+32,382,String(i+1),"SB",22,C.white,"c");
+    p.text(x,336,t,"SB",15,C.tealD); para(p,x,314,d,sw-6,"S",12,C.muted); });
+  card(p,M,60,W-2*M,124,C.tealD,null);
+  p.text(W/2,140,"Vamos recuperar o que é seu?","SB",28,C.white,"c");
+  p.text(W/2,110,"Proposta válida até "+D.validade+".","S",14,C.gold,"c");
+  p.text(W/2,82,"WhatsApp "+D.whatsapp+"   •   "+D.email+"   •   "+D.site,"S",11.5,C.pale,"c");
 }];
-const NOMES = ["Capa","Quem somos","Nossos diferenciais","O problema","A transformação","Diagnóstico","Análise do seu caso","Casos semelhantes","Retorno sobre o investimento","A oferta completa","Planos de investimento","Urgência","Próximos passos"];
+const NOMES = ["Capa","O escritório","Análise do seu caso","Casos semelhantes","Retorno sobre o investimento","Urgência","Planos de investimento","Próximos passos"];
 
 $("hdrlogo").innerHTML = LOGO.map(pl => '<polygon fill="#fff" points="'+pl.map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>').join('');
 const holder = $("slides");
