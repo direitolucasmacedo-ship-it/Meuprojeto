@@ -375,6 +375,10 @@ const PAGES = [
   p.text(W/2,82,"WhatsApp "+D.whatsapp+"   •   "+D.email+"   •   "+D.site,"S",11.5,C.pale,"c");
 }];
 const NOMES = ["Capa","O escritório","Análise do seu caso","Casos semelhantes","Retorno sobre o investimento","Urgência","Planos de investimento","Próximos passos"];
+/* Ordem de apresentação dos slides (índices das funções acima). */
+const ORDEM = [0,1,2,3,5,6,4,7];
+PAGES.splice(0, PAGES.length, ...ORDEM.map(i => PAGES[i]));
+NOMES.splice(0, NOMES.length, ...ORDEM.map(i => NOMES[i]));
 
 $("hdrlogo").innerHTML = LOGO.map(pl => '<polygon fill="#fff" points="'+pl.map(q => q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>').join('');
 const holder = $("slides");
