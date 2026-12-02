@@ -312,7 +312,7 @@ const PAGES = [
 },
 (p,K) => { base(p,K.D,8,"Por que agir agora","Urgência");
   let y = 400;
-  [["Prazos legais correm","O direito de cobrar judicialmente não é eterno. Cada mês conta."],["Provas se perdem","Conversas são apagadas, vendedores saem da empresa, testemunhas esquecem."],
+  [["Prazos legais correm","O direito de cobrar judicialmente não é eterno. Cada mês conta."],["Provas se perdem","Conversas são apagadas, vendedores saem da empresa, testemunhas desistem ou somem."],
    ["O prejuízo continua","Enquanto nada é feito, o dinheiro segue parado e as cobranças continuam."],["Quem age primeiro sai na frente","Administradoras com muitos processos priorizam acordos com quem já está na Justiça."]].forEach(([t,d]) => {
     card(p,M,y-30,W-2*M,62); p.rect(M,y-30,6,62,C.gold);
     p.text(M+28,y+8,t,"SB",16,C.tealD); p.text(M+28,y-14,d,"S",13,C.muted); y -= 78; });
