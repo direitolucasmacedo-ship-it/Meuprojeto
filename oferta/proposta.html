@@ -258,20 +258,20 @@ const PAGES = [
       for (let k=0;k<10;k++){ const r=k%2?3.2:7, a=Math.PI/2+k*Math.PI/5; pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); }
       p.poly(pts,C.gold); } });
   p.text(M,306,"Especialistas em demandas contra consórcios, com atendimento personalizado para pessoas físicas e jurídicas.","SB",13.5,C.tealD);
-  const cw = (W-2*M-24)/3, ch = 84;
+  const cw = (W-2*M-24)/3, ch = 94;
   [["100% digital","Atendimento completo pelo celular, de qualquer lugar."],
-   ["Foco em resultado","Seu caso não é \"mais um\": análise técnica do contrato e das provas."],
+   ["Foco em resultado","Seu caso não é \"mais um\". Trabalhamos em cada caso com cautela e zelo de forma personalíssima."],
    ["Transparência real","Atualizações objetivas em cada etapa do caso."],
-   ["Do início ao recebimento","Cuidamos de tudo, sem \"empurra-empurra\"."],
+   ["Do início ao recebimento","Cuidamos de tudo, do início ao fim."],
    ["Equipe especializada","Atuação concentrada em demandas contra consórcios."],
    ["Direto no WhatsApp","Fale com a nossa equipe pelo "+K.D.whatsapp+"."]].forEach(([t,d],i) => {
-    const x = M+(i%3)*(cw+12), top = 284-Math.floor(i/3)*(ch+12);
+    const x = M+(i%3)*(cw+12), top = 290-Math.floor(i/3)*(ch+10);
     card(p,x,top-ch,cw,ch); check(p,x+18,top-30,C.teal,14);
     p.text(x+40,top-30,t,"SB",13.5,C.tealD);
-    para(p,x+18,top-54,d,cw-36,"S",11.5,C.muted,15); });
-  card(p,M,46,W-2*M,46,C.tealD,null);
-  p.text(M+20,64,"RESOLUÇÃO ADMINISTRATIVA","SB",10,C.gold);
-  p.text(M+186,64,"Negociamos direto com a administradora pela via mais rápida e, quando necessário, seguimos na Justiça.","SB",12,C.white);
+    para(p,x+18,top-50,d,cw-36,"S",11,C.muted,14); });
+  card(p,M,44,W-2*M,42,C.tealD,null);
+  p.text(M+20,60,"RESOLUÇÃO ADMINISTRATIVA","SB",10,C.gold);
+  p.text(M+186,60,"Negociamos direto com a administradora pela via mais rápida e, quando necessário, seguimos na Justiça.","SB",12,C.white);
 },
 (p,K) => { const {D,v,dm,dem} = K; base(p,D,0,"Análise do seu caso","Diagnóstico e fundamentação");
   const lw = 300; card(p,M,120,lw,300);
