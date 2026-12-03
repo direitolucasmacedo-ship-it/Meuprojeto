@@ -249,11 +249,11 @@ const PAGES = [
   para(p,W*.62+40,255,"pagos com base em uma promessa que nunca foi cumprida.",W*.38-80,"S",13,C.pale2);
   const tx = num(D.taxa_adm);
   if (tx > 0){ const bx = W*.62+24, bw = W*.38-48;
-    p.rrect(bx,90,bw,112,8,"#174A57",C.gold);
-    p.text(bx+16,180,"TAXA DE ADMINISTRAÇÃO","SB",10,C.gold);
-    p.text(bx+16,150,brl(tx),"SB",24,C.white);
-    if (v > 0) p.text(bx+bw-16,150,dec(tx/v*100)+"% do total","SB",11,C.gold,"r");
-    para(p,bx+16,128,"Valor elevado, que a administradora costuma reter de quem cancela. Buscamos a devolução também dessa taxa.",bw-32,"S",10.5,C.pale2,14); }
+    p.rrect(bx,98,bw,116,8,"#174A57",C.gold);
+    p.text(bx+16,194,"TAXA DE ADMINISTRAÇÃO","SB",10,C.gold);
+    p.text(bx+16,164,brl(tx),"SB",24,C.white);
+    if (v > 0) p.text(bx+bw-16,164,dec(tx/v*100)+"% do total","SB",11,C.gold,"r");
+    para(p,bx+16,142,"Valor elevado, que a administradora não devolve a quem cancela. Buscamos a devolução dos valores sem nenhum desconto das taxas do consórcio.",bw-32,"S",10.5,C.pale2,14); }
   p.text(W*.62+40,62,"WhatsApp "+D.whatsapp,"SB",11,C.white);
   p.text(W*.62+40,45,D.site,"S",11,C.pale);
 },
