@@ -68,7 +68,8 @@ textarea{min-height:104px;resize:vertical}
         <div><label for="data_reuniao">Data da reunião</label><input id="data_reuniao"></div>
         <div><label for="responsavel">Responsável</label><input id="responsavel"></div>
       </div>
-      <label for="valor_prejuizo">Valor do prejuízo (R$)</label><input id="valor_prejuizo" inputmode="decimal">
+      <label for="valor_prejuizo">Valor total pago no consórcio (R$)</label><input id="valor_prejuizo" inputmode="decimal">
+      <label for="taxa_adm">Taxa de administração paga (R$)</label><input id="taxa_adm" inputmode="decimal" placeholder="Em branco: não aparece na capa">
       <label for="empresas">Administradoras</label><input id="empresas">
       <label for="tipo_fraude">Tipo de fraude / promessa</label><input id="tipo_fraude">
       <label for="tempo_contratacao">Tempo desde a contratação</label><input id="tempo_contratacao">
@@ -121,13 +122,13 @@ textarea{min-height:104px;resize:vertical}
 <script>
 {
 const EXEMPLO = {cliente:"DINAMICA LOGÍSTICA E TRANSPORTES LTDA",data_reuniao:"30/11/2026",responsavel:"Dr. Rafael Silva",
-  valor_prejuizo:"59.166,13",empresas:"ANCORA e EMBRACON Administradoras de Consórcio Ltda",tipo_fraude:"Promessa de contemplação em até 60 dias",
+  valor_prejuizo:"59.166,13",taxa_adm:"11.833,23",empresas:"ANCORA e EMBRACON Administradoras de Consórcio Ltda",tipo_fraude:"Promessa de contemplação em até 60 dias",
   tempo_contratacao:"1 ano e 4 meses",documentos:"Extratos de pagamento\nTestemunha\nConversas no WhatsApp\nE-mails",
   fundamentacao:"O cliente aderiu a cotas de consórcio após receber do representante a promessa de contemplação em até 60 dias, condição que foi decisiva para a contratação. Passado mais de um ano, a contemplação não ocorreu e o cliente segue pagando parcelas de um bem que não recebeu.\nConsórcio depende de sorteio ou lance: prometer contemplação em prazo certo é informação enganosa, que vicia a vontade de quem contrata. As administradoras respondem pelos atos de quem vende em seu nome, e as conversas de WhatsApp, os e-mails, os extratos e a testemunha comprovam a promessa feita.\nPor isso é possível buscar a anulação do contrato, a devolução integral dos valores pagos, com correção e juros, a restituição em dobro do que foi cobrado indevidamente e indenização por dano moral.",p2_entrada:"2.990,00",p2_exito:"20",
   fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",sj_n:"3",cartao_n:"12",exito:"30",
   prazo:"até 10 dias úteis",validade:"07/12/2026 às 15:00h",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
 const CAMPOS = Object.keys(EXEMPLO);
-const DO_LEAD = ["cliente","valor_prejuizo","empresas","tipo_fraude","tempo_contratacao","documentos","valor_demanda","entrada","boleto_v"];
+const DO_LEAD = ["cliente","valor_prejuizo","taxa_adm","empresas","tipo_fraude","tempo_contratacao","documentos","valor_demanda","entrada","boleto_v"];
 const KEY = "fs-proposta-v2";
 let PG = 1;
 const $ = id => document.getElementById(id);
@@ -243,11 +244,18 @@ const PAGES = [
   p.line(M,98,W*.62-40,98,C.dkline,.8);
   [["DATA",D.data_reuniao],["PROPOSTA VÁLIDA ATÉ",D.validade],["RESPONSÁVEL PELA REUNIÃO",D.responsavel]].forEach(([l,v2],i) => {
     const x = M+i*150; p.text(x,74,l,"SB",8.5,C.gold); p.text(x,56,v2,"SB",11.5,C.white); });
-  p.text(W*.62+40,330,"VALOR EM JOGO","SB",11,C.gold);
+  p.text(W*.62+40,330,"VALOR TOTAL PAGO NO CONSÓRCIO","SB",11,C.gold);
   p.text(W*.62+40,290,brl(v),"SB",34,C.white);
   para(p,W*.62+40,255,"pagos com base em uma promessa que nunca foi cumprida.",W*.38-80,"S",13,C.pale2);
-  p.text(W*.62+40,78,"WhatsApp "+D.whatsapp,"SB",11,C.white);
-  p.text(W*.62+40,60,D.site,"S",11,C.pale);
+  const tx = num(D.taxa_adm);
+  if (tx > 0){ const bx = W*.62+24, bw = W*.38-48;
+    p.rrect(bx,90,bw,112,8,"#174A57",C.gold);
+    p.text(bx+16,180,"TAXA DE ADMINISTRAÇÃO","SB",10,C.gold);
+    p.text(bx+16,150,brl(tx),"SB",24,C.white);
+    if (v > 0) p.text(bx+bw-16,150,dec(tx/v*100)+"% do total","SB",11,C.gold,"r");
+    para(p,bx+16,128,"Valor elevado, que a administradora costuma reter de quem cancela. Buscamos a devolução também dessa taxa.",bw-32,"S",10.5,C.pale2,14); }
+  p.text(W*.62+40,62,"WhatsApp "+D.whatsapp,"SB",11,C.white);
+  p.text(W*.62+40,45,D.site,"S",11,C.pale);
 },
 (p,K) => { base(p,K.D,0,"O escritório","Especialistas em consórcios");
   const sw = (W-2*M-36)/4;
