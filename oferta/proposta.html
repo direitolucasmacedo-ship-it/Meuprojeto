@@ -308,15 +308,14 @@ const PAGES = [
 (p,K) => { const {D,v,cen,ent,ex} = K; base(p,D,5,"Quanto você pode recuperar","Retorno sobre o investimento");
   const cw = (W-2*M-40)/3;
   cen.forEach(([nome,desc,total],i) => { const x = M+i*(cw+20), hi = i===1;
-    card(p,x,96,cw,324,hi?C.tealD:C.white,hi?null:C.line);
+    card(p,x,120,cw,300,hi?C.tealD:C.white,hi?null:C.line);
     const fg = hi?C.white:C.ink, sub = hi?C.pale:C.muted;
     p.text(x+22,388,"CENÁRIO "+nome.toUpperCase(),"SB",10.5,C.gold);
     para(p,x+22,362,desc,cw-44,"S",12,sub);
-    p.text(x+22,290,"Valor potencial","S",11.5,sub); p.text(x+22,258,brl(total),"SB",26,fg);
-    p.line(x+22,230,x+cw-22,230,hi?C.dkline:C.line,.8);
-    p.text(x+22,202,"Líquido para você","S",11.5,sub); p.text(x+22,172,brl(total*(1-ex)),"SB",21,hi?C.mint:C.green);
-    if (v>0) p.text(x+22,124,dec(total/v)+"x o valor que você perdeu","SI",11,sub); });
-  para(p,M,72,"O líquido já desconta os honorários de êxito. Valores estimados e ilustrativos; o resultado depende da análise judicial e não pode ser garantido.",W-2*M-48,"S",10,C.muted,13);
+    p.text(x+22,290,"Valor potencial","S",11.5,sub); p.text(x+22,256,brl(total),"SB",28,fg);
+    p.line(x+22,226,x+cw-22,226,hi?C.dkline:C.line,.8);
+    if (v>0){ p.text(x+22,186,dec(total/v)+"x","SB",32,hi?C.mint:C.green); p.text(x+22,160,"o valor que você perdeu","S",12,sub); } });
+  para(p,M,92,"Valores estimados e ilustrativos; o resultado depende da análise judicial e não pode ser garantido.",W-2*M-48,"S",10,C.muted,13);
 },
 (p,K) => { base(p,K.D,8,"Por que agir agora","Urgência");
   let y = 400;
