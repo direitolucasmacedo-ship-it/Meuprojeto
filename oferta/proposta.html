@@ -103,7 +103,7 @@ textarea{min-height:104px;resize:vertical}
       <div class="row">
         <div><label for="prazo">Prazo para ajuizar</label><input id="prazo"></div>
         <div><label for="validade">Proposta válida até</label><input id="validade"><input type="hidden" id="validade_auto">
-          <p class="hint" id="validade_hint">Automático: 2 dias após a reunião.</p></div>
+          <p class="hint" id="validade_hint">Automático: 1 dia após a reunião.</p></div>
       </div>
     </fieldset>
     <fieldset>
@@ -127,7 +127,7 @@ const EXEMPLO = {cliente:"DINAMICA LOGÍSTICA E TRANSPORTES LTDA",data_reuniao:"
   tempo_contratacao:"1 ano e 4 meses",documentos:"Extratos de pagamento\nTestemunha\nConversas no WhatsApp\nE-mails",
   fundamentacao:"O cliente aderiu a cotas de consórcio após receber do representante a promessa de contemplação em até 60 dias, condição que foi decisiva para a contratação. Passado mais de um ano, a contemplação não ocorreu e o cliente segue pagando parcelas de um bem que não recebeu.\nConsórcio depende de sorteio ou lance: prometer contemplação em prazo certo é informação enganosa, que vicia a vontade de quem contrata. As administradoras respondem pelos atos de quem vende em seu nome, e as conversas de WhatsApp, os e-mails, os extratos e a testemunha comprovam a promessa feita.\nPor isso é possível buscar a anulação do contrato, a devolução integral dos valores pagos, com correção e juros, a restituição em dobro do que foi cobrado indevidamente e indenização por dano moral.",p2_entrada:"2.990,00",p2_exito:"20",
   fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",sj_n:"3",cartao_n:"12",exito:"30",
-  prazo:"até 10 dias úteis",validade:"02/12/2026 às 15:00h",validade_auto:"1",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
+  prazo:"até 10 dias úteis",validade:"01/12/2026 às 15:00h",validade_auto:"1",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
 const CAMPOS = Object.keys(EXEMPLO);
 const DO_LEAD = ["cliente","valor_prejuizo","taxa_adm","empresas","tipo_fraude","tempo_contratacao","documentos","valor_demanda","entrada","boleto_v"];
 const KEY = "fs-proposta-v2";
@@ -138,8 +138,8 @@ function load(){ let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); 
 function store(d){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} }
 function fill(d){ CAMPOS.forEach(k => { $(k).value = d[k] ?? ""; }); }
 function read(){ const d = {}; CAMPOS.forEach(k => d[k] = $(k).value); return d; }
-/* Validade automática: data da reunião + 2 dias, até a pessoa editar o campo à mão. */
-const VALID_DIAS = 2, VALID_HORA = "15:00h";
+/* Validade automática: data da reunião + 1 dia, até a pessoa editar o campo à mão. */
+const VALID_DIAS = 1, VALID_HORA = "15:00h";
 function validadeDe(data){
   const m = String(data||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!m) return "";
   const dt = new Date(+m[3], +m[2]-1, +m[1] + VALID_DIAS);
@@ -148,7 +148,7 @@ function validadeDe(data){
 function syncValidade(){
   const auto = $("validade_auto").value !== "0";
   if (auto){ const v = validadeDe($("data_reuniao").value); if (v) $("validade").value = v; }
-  $("validade_hint").innerHTML = auto ? "Automático: 2 dias após a reunião." : 'Editado à mão. <a href="#" id="validade_reset">Voltar ao automático</a>';
+  $("validade_hint").innerHTML = auto ? "Automático: 1 dia após a reunião." : 'Editado à mão. <a href="#" id="validade_reset">Voltar ao automático</a>';
   const r = $("validade_reset"); if (r) r.addEventListener("click", e => { e.preventDefault(); $("validade_auto").value = "1"; syncValidade(); render(); });
 }
 $("validade").addEventListener("input", () => { $("validade_auto").value = "0"; syncValidade(); });
