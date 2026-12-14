@@ -392,10 +392,44 @@ const PAGES = [
   p.text(W/2,140,"Vamos recuperar o que é seu?","SB",28,C.white,"c");
   p.text(W/2,110,"Proposta válida até "+D.validade+".","S",14,C.gold,"c");
   p.text(W/2,82,"WhatsApp "+D.whatsapp+"   •   "+D.email+"   •   "+D.site,"S",11.5,C.pale,"c");
+},
+(p,K) => { base(p,K.D,0,"Como funciona o golpe do consórcio","Entenda o golpe");
+  p.text(M,404,"Alguém promete um crédito rápido que o consórcio, pela forma como funciona, não pode garantir. Ele geralmente aparece de duas formas:","S",12.5,C.ink);
+  const cw = (W-2*M-16)/2, top = 384, ch = 184;
+  [["Carta contemplada falsa","A MAIS COMUM","Anúncio em redes sociais ou classificados de uma \"carta de crédito já contemplada\", com \"contemplação garantida\" e crédito ou objeto em poucas semanas. A vítima paga uma \"entrada\" ou \"taxa\" e não recebe nada."],
+   ["Vendido como financiamento","","O contrato é real, mas o vendedor mente sobre como ele funciona. Muitas vezes a pessoa só vê o contrato depois de pagar e descobre que assinou um consórcio. Se desistir, pela regra normal pode esperar até o final do grupo para receber."]].forEach(([t,tag,d],i) => {
+    const x = M+i*(cw+16); card(p,x,top-ch,cw,ch); p.rect(x,top-4,cw,4,i===0?C.gold:C.teal);
+    p.circle(x+32,top-34,14,i===0?C.gold:C.teal); p.text(x+32,top-39.5,String(i+1),"SB",13,C.white,"c");
+    p.text(x+56,top-40,t,"SB",16,C.tealD);
+    if (tag) p.text(x+cw-18,top-40,tag,"SB",9,C.gold,"r");
+    para(p,x+22,top-76,d,cw-44,"S",13,C.muted,18); });
+  const bt = 184, bh = 120;
+  card(p,M,bt-bh,W-2*M,bh,C.soft,null);
+  p.text(M+22,bt-30,"A REGRA BÁSICA","SB",10.5,C.teal);
+  para(p,M+22,bt-54,"Ninguém consegue garantir a contemplação. Segundo o Banco Central, ela acontece por sorteio ou por lance, conforme as regras do grupo. Vender uma cota já contemplada não é crime em si: só é possível quando um participante já recebeu a carta e quer sair do grupo.",W-2*M-44,"S",13,C.ink,18);
+},
+(p,K) => { base(p,K.D,0,"Consequências jurídicas","O que diz a lei");
+  const top = 410, bot = 108, iw = (W-2*M-60)/2;
+  card(p,M,bot,W-2*M,top-bot);
+  p.rrect(M,top-40,W-2*M,40,10,C.teal,null); p.rect(M,top-40,W-2*M,12,C.teal);
+  p.text(M+22,top-26,"Na área civil e de consumo","SB",14,C.white);
+  [["Anulação do contrato","A vítima foi enganada: há dolo (art. 145 do Código Civil). Há decisões nos tribunais reconhecendo a nulidade desses contratos."],
+   ["Devolução imediata dos valores","A vítima não é uma simples desistente do grupo. Por isso, a tese é que não precisa esperar o fim do consórcio: a administradora deve devolver na hora o que foi pago."],
+   ["A administradora responde pelo vendedor","Pelo art. 34 do CDC, a empresa responde junto com quem vendeu em nome dela. Também pode haver indenização por danos morais."],
+   ["Crime contra o consumidor","Fazer afirmação falsa ou enganosa, como prometer contemplação garantida, é crime (art. 66 do CDC), com pena de 3 meses a 1 ano e multa."]].forEach(([t,d],i) => {
+    const x = M+22+(i%2)*(iw+16), y = top-76-Math.floor(i/2)*124;
+    if (i%2===1) p.line(x-8,y+14,x-8,y-86,C.line,1);
+    p.text(x,y,t,"SB",14,C.tealD); para(p,x,y-21,d,iw-8,"S",12.5,C.muted,17); });
+  p.line(M+22,top-180,W-M-22,top-180,C.line,1);
+  card(p,M,48,W-2*M,46,C.tealD,null);
+  p.text(M+20,66,"NA PRÁTICA","SB",10,C.gold);
+  const s1 = "Buscamos a devolução ", s2 = "INTEGRAL", s3 = " dos valores pagos e danos morais, sem esperar o fim do grupo.";
+  let x = M+110; p.text(x,66,s1,"SB",12.5,C.white); x += p.width(s1,"SB",12.5);
+  p.text(x,66,s2,"SB",12.5,C.gold); x += p.width(s2,"SB",12.5); p.text(x,66,s3,"SB",12.5,C.white);
 }];
-const NOMES = ["Capa","O escritório","Análise do seu caso","Casos semelhantes","Retorno sobre o investimento","Urgência","Planos de investimento","Próximos passos"];
+const NOMES = ["Capa","O escritório","Análise do seu caso","Casos semelhantes","Retorno sobre o investimento","Urgência","Planos de investimento","Próximos passos","Como funciona o golpe","Consequências jurídicas"];
 /* Ordem de apresentação dos slides (índices das funções acima). */
-const ORDEM = [0,1,2,3,5,4,6,7];
+const ORDEM = [0,1,8,9,2,3,5,4,6,7];
 PAGES.splice(0, PAGES.length, ...ORDEM.map(i => PAGES[i]));
 NOMES.splice(0, NOMES.length, ...ORDEM.map(i => NOMES[i]));
 
