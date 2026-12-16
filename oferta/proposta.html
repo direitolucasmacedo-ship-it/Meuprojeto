@@ -286,13 +286,12 @@ const PAGES = [
   [["100% digital","Atendimento completo pelo celular, de qualquer lugar."],
    ["Foco em resultado","Seu caso não é \"mais um\". Trabalhamos em cada caso com cautela e zelo de forma personalíssima."],
    ["Transparência real","Atualizações objetivas em cada etapa do caso."],
-   ["Do início ao recebimento","Cuidamos de tudo, do início ao fim."],
    ["Equipe especializada","Atuação concentrada em demandas contra consórcios."],
    ["Direto no WhatsApp","Fale com a nossa equipe pelo "+K.D.whatsapp+"."]].forEach(([t,d],i) => {
-    const x = M+(i%3)*(cw+12), top = 290-Math.floor(i/3)*(ch+10);
-    card(p,x,top-ch,cw,ch); check(p,x+18,top-30,C.teal,14);
+    const r = Math.floor(i/3), w = r ? (W-2*M-12)/2 : cw, x = M+(i%3)*(w+12), top = 290-r*(ch+10);
+    card(p,x,top-ch,w,ch); check(p,x+18,top-30,C.teal,14);
     p.text(x+40,top-30,t,"SB",13.5,C.tealD);
-    para(p,x+18,top-50,d,cw-36,"S",11,C.muted,14); });
+    para(p,x+18,top-50,d,w-36,"S",11,C.muted,14); });
   card(p,M,44,W-2*M,42,C.tealD,null);
   p.text(M+20,60,"RESOLUÇÃO ADMINISTRATIVA","SB",10,C.gold);
   p.text(M+186,60,"Negociamos direto com a administradora pela via mais rápida e, quando necessário, seguimos na Justiça.","SB",12,C.white);
@@ -415,7 +414,7 @@ const PAGES = [
   p.text(M+22,top-26,"Na área civil e de consumo","SB",14,C.white);
   [["Anulação do contrato","A vítima foi enganada: há dolo (art. 145 do Código Civil). Há decisões nos tribunais reconhecendo a nulidade desses contratos."],
    ["Devolução imediata dos valores","A vítima não é uma simples desistente do grupo. Por isso, a tese é que não precisa esperar o fim do consórcio: a administradora deve devolver na hora o que foi pago."],
-   ["A administradora responde pelo vendedor","Pelo art. 34 do CDC, a empresa responde junto com quem vendeu em nome dela. Também pode haver indenização por danos morais."],
+   ["Indenização por danos morais","Além do prejuízo financeiro, o golpe causa abalo, frustração e perda de tempo. Por isso, pode ser pedida indenização, e a administradora responde junto com quem vendeu em nome dela (art. 34 do CDC)."],
    ["Crime contra o consumidor","Fazer afirmação falsa ou enganosa, como prometer contemplação garantida, é crime (art. 66 do CDC), com pena de 3 meses a 1 ano e multa."]].forEach(([t,d],i) => {
     const x = M+22+(i%2)*(iw+16), y = top-76-Math.floor(i/2)*124;
     if (i%2===1) p.line(x-8,y+14,x-8,y-86,C.line,1);
