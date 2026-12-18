@@ -95,6 +95,10 @@ textarea{min-height:104px;resize:vertical}
         <div><label for="boleto_v">Valor da parcela (R$)</label><input id="boleto_v" inputmode="decimal"></div>
       </div>
       <div class="row">
+        <div><label for="normal">Valor normalmente cobrado (R$)</label><input id="normal" inputmode="decimal" placeholder="Em branco: não mostra"></div>
+        <div><label for="p2_normal">Plano 2: normalmente cobrado (R$)</label><input id="p2_normal" inputmode="decimal" placeholder="Em branco: não mostra"></div>
+      </div>
+      <div class="row">
         <div><label for="p2_entrada">Plano 2: iniciais à vista (R$)</label><input id="p2_entrada" inputmode="decimal" placeholder="Em branco: só um plano"></div>
         <div><label for="p2_exito">Plano 2: êxito (%)</label><input id="p2_exito" inputmode="decimal"></div>
       </div>
@@ -103,7 +107,7 @@ textarea{min-height:104px;resize:vertical}
       <div class="row">
         <div><label for="prazo">Prazo para ajuizar</label><input id="prazo"></div>
         <div><label for="validade">Proposta válida até</label><input id="validade"><input type="hidden" id="validade_auto">
-          <p class="hint" id="validade_hint">Automático: 1 dia após a reunião.</p></div>
+          <p class="hint" id="validade_hint">Automático: no mesmo dia da reunião, até às 18h.</p></div>
       </div>
     </fieldset>
     <fieldset>
@@ -125,9 +129,9 @@ textarea{min-height:104px;resize:vertical}
 const EXEMPLO = {cliente:"DINAMICA LOGÍSTICA E TRANSPORTES LTDA",data_reuniao:"30/11/2026",responsavel:"Dr. Rafael Silva",
   valor_prejuizo:"59.166,13",taxa_adm:"11.833,23",empresas:"ANCORA e EMBRACON Administradoras de Consórcio Ltda",tipo_fraude:"Promessa de contemplação em até 60 dias",
   tempo_contratacao:"1 ano e 4 meses",documentos:"Extratos de pagamento\nTestemunha\nConversas no WhatsApp\nE-mails",
-  fundamentacao:"O cliente aderiu a cotas de consórcio após receber do representante a promessa de contemplação em até 60 dias, condição que foi decisiva para a contratação. Passado mais de um ano, a contemplação não ocorreu e o cliente segue pagando parcelas de um bem que não recebeu.\nConsórcio depende de sorteio ou lance: prometer contemplação em prazo certo é informação enganosa, que vicia a vontade de quem contrata. As administradoras respondem pelos atos de quem vende em seu nome, e as conversas de WhatsApp, os e-mails, os extratos e a testemunha comprovam a promessa feita.\nPor isso é possível buscar a anulação do contrato, a devolução integral dos valores pagos, com correção e juros, a restituição em dobro do que foi cobrado indevidamente e indenização por dano moral.",p2_entrada:"2.990,00",p2_exito:"20",
+  fundamentacao:"O cliente aderiu a cotas de consórcio após receber do representante a promessa de contemplação em até 60 dias, condição que foi decisiva para a contratação. Passado mais de um ano, a contemplação não ocorreu e o cliente segue pagando parcelas de um bem que não recebeu.\nConsórcio depende de sorteio ou lance: prometer contemplação em prazo certo é informação enganosa, que vicia a vontade de quem contrata. As administradoras respondem pelos atos de quem vende em seu nome, e as conversas de WhatsApp, os e-mails, os extratos e a testemunha comprovam a promessa feita.\nPor isso é possível buscar a anulação do contrato, a devolução integral dos valores pagos, com correção e juros, a restituição em dobro do que foi cobrado indevidamente e indenização por dano moral.",p2_entrada:"2.990,00",p2_exito:"20",normal:"3.500,00",p2_normal:"4.990,00",
   fator_atualizacao:"23",dano_moral:"10.000,00",valor_demanda:"",entrada:"1.800,00",boleto_n:"7",boleto_v:"300,00",sj_n:"3",cartao_n:"12",exito:"30",
-  prazo:"até 10 dias úteis",validade:"01/12/2026 às 15:00h",validade_auto:"1",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
+  prazo:"até 10 dias úteis",validade:"30/11/2026 às 18:00h",validade_auto:"1",whatsapp:"(31) 99986-7566",email:"contato.ferreirasilvaadv@gmail.com",site:"www.ferreirasilvaadvs.com.br"};
 const CAMPOS = Object.keys(EXEMPLO);
 const DO_LEAD = ["cliente","valor_prejuizo","taxa_adm","empresas","tipo_fraude","tempo_contratacao","documentos","valor_demanda","entrada","boleto_v"];
 const KEY = "fs-proposta-v2";
@@ -138,8 +142,8 @@ function load(){ let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); 
 function store(d){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} }
 function fill(d){ CAMPOS.forEach(k => { $(k).value = d[k] ?? ""; }); }
 function read(){ const d = {}; CAMPOS.forEach(k => d[k] = $(k).value); return d; }
-/* Validade automática: data da reunião + 1 dia, até a pessoa editar o campo à mão. */
-const VALID_DIAS = 1, VALID_HORA = "15:00h";
+/* Validade automática: no mesmo dia da reunião, às 18h, até a pessoa editar o campo à mão. */
+const VALID_DIAS = 0, VALID_HORA = "18:00h";
 function validadeDe(data){
   const m = String(data||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!m) return "";
   const dt = new Date(+m[3], +m[2]-1, +m[1] + VALID_DIAS);
@@ -148,7 +152,7 @@ function validadeDe(data){
 function syncValidade(){
   const auto = $("validade_auto").value !== "0";
   if (auto){ const v = validadeDe($("data_reuniao").value); if (v) $("validade").value = v; }
-  $("validade_hint").innerHTML = auto ? "Automático: 1 dia após a reunião." : 'Editado à mão. <a href="#" id="validade_reset">Voltar ao automático</a>';
+  $("validade_hint").innerHTML = auto ? "Automático: no mesmo dia da reunião, até às 18h." : 'Editado à mão. <a href="#" id="validade_reset">Voltar ao automático</a>';
   const r = $("validade_reset"); if (r) r.addEventListener("click", e => { e.preventDefault(); $("validade_auto").value = "1"; syncValidade(); render(); });
 }
 $("validade").addEventListener("input", () => { $("validade_auto").value = "0"; syncValidade(); });
@@ -232,6 +236,12 @@ function base(p,D,n,title,kicker){
   p.text(W-M, 20, "WhatsApp " + D.whatsapp + "   •   " + D.site + "   |   " + String(PG).padStart(2,"0"), "S", 8.5, C.muted, "r");
 }
 
+/* "Normalmente cobrado R$ X", com o valor riscado, centralizado em cx. */
+function riscado(p,cx,y,valor,esq){
+  const z = esq ? 10.5 : 11.5, l = "Normalmente cobrado: ", vv = brl(valor), wl = p.width(l,"S",z), wv = p.width(vv,"SB",z), x0 = esq ? cx : cx-(wl+wv)/2;
+  p.text(x0,y,l,"S",z,C.muted); p.text(x0+wl,y,vv,"SB",z,C.muted);
+  p.line(x0+wl,y+z*.33,x0+wl+wv+1,y+z*.33,C.red,1.3);
+}
 function calc(d){
   const v = num(d.valor_prejuizo), f = num(d.fator_atualizacao)/100, dm = num(d.dano_moral), ent = num(d.entrada), ex = num(d.exito)/100;
   const va = v*(1+f);
@@ -244,7 +254,7 @@ function calc(d){
   if (bn > 0 && bv > 0) pag.push(["Plano "+(pag.length+1),"Boleto parcelado",bn+"x de "+brl(bv),"Total de "+brl(bn*bv)+", sem pesar no bolso."]);
   const dem = num(d.valor_demanda) > 0 ? num(d.valor_demanda) : va+dm;
   return {D:Object.assign({}, d, {cliente:(d.cliente||"CLIENTE").toUpperCase().trim()}), v, va, dm, ent, ex, cen, pag, dem,
-    p2e:num(d.p2_entrada), p2x:num(d.p2_exito)/100, fund:d.fundamentacao.split("\n").map(s => s.trim()).filter(Boolean),
+    p2e:num(d.p2_entrada), p2x:num(d.p2_exito)/100, nor:num(d.normal), p2n:num(d.p2_normal), fund:d.fundamentacao.split("\n").map(s => s.trim()).filter(Boolean),
     docs:d.documentos.split("\n").map(s => s.trim()).filter(Boolean)};
 }
 
@@ -339,17 +349,18 @@ const PAGES = [
     card(p,M,y-30,W-2*M,62); p.rect(M,y-30,6,62,C.gold);
     p.text(M+28,y+8,t,"SB",16,C.tealD); p.text(M+28,y-14,d,"S",13,C.muted); y -= 78; });
 },
-(p,K) => { const {D,v,ent,ex,pag,p2e,p2x,dem} = K; base(p,D,0,"Planos de investimento","Honorários iniciais e de êxito");
+(p,K) => { const {D,v,ent,ex,pag,p2e,p2x,dem,nor,p2n} = K; base(p,D,0,"Planos de investimento","Honorários iniciais e de êxito");
   if (p2e > 0 && p2x > 0){
     const tw = (W-2*M-60)/2;
-    [["PLANO 1","Menor investimento inicial",ent,ex],["PLANO 2","Menor percentual de êxito",p2e,p2x]].forEach(([n,sub,e,x2],i) => {
-      const x = M+i*(tw+60); card(p,x,222,tw,192,i?C.white:C.soft,C.teal);
-      p.text(x+tw/2,388,n,"SB",13,C.gold,"c"); p.text(x+tw/2,370,sub,"S",12,C.muted,"c");
-      p.text(x+tw/2,344,"HONORÁRIOS INICIAIS","SB",9,C.muted,"c");
-      p.text(x+tw/2,314,brl(e),"SB",28,C.tealD,"c");
-      p.line(x+40,296,x+tw-40,296,C.line,.8);
-      p.text(x+tw/2,276,"+ ÊXITO","SB",9,C.muted,"c");
-      p.text(x+tw/2,240,dec(x2*100,0)+"%","SB",32,C.teal,"c"); });
+    [["PLANO 1","Menor investimento inicial",ent,ex,nor],["PLANO 2","Menor percentual de êxito",p2e,p2x,p2n]].forEach(([n,sub,e,x2,no],i) => {
+      const x = M+i*(tw+60), cx = x+tw/2, de = no > e; card(p,x,222,tw,192,i?C.white:C.soft,C.teal);
+      p.text(cx,392,n,"SB",13,C.gold,"c"); p.text(cx,375,sub,"S",12,C.muted,"c");
+      if (de) riscado(p,cx,350,no);
+      p.text(cx,de?332:344,de?"VALOR QUE FIZEMOS PARA VOCÊ":"HONORÁRIOS INICIAIS","SB",9,de?C.gold:C.muted,"c");
+      p.text(cx,de?303:314,brl(e),"SB",28,C.tealD,"c");
+      p.line(x+40,290,x+tw-40,290,C.line,.8);
+      p.text(cx,272,"+ ÊXITO","SB",9,C.muted,"c");
+      p.text(cx,238,dec(x2*100,0)+"%","SB",32,C.teal,"c"); });
     p.text(W/2,312,"ou","SB",13,C.gold,"c");
     const lo = Math.min(ex,p2x), hi2 = Math.max(ex,p2x);
     p.text(W/2,196,"Entre "+dec(lo*100,0)+"% e "+dec(hi2*100,0)+"% de êxito, a diferença sobre os "+brl(dem)+" estimados é de "+brl(dem*(hi2-lo))+".","SB",13,C.tealD,"c");
@@ -368,7 +379,8 @@ const PAGES = [
     card(p,x,236,cw,160,hi?C.soft:C.white,hi?C.teal:C.line);
     p.circle(x+32,364,14,hi?C.gold:C.teal); p.text(x+32,359,String(i+1),"SB",13,C.white,"c");
     p.text(x+56,359,dest,"SB",Math.min(15,15*(cw-70)/p.width(dest,"SB",15)),C.tealD);
-    p.text(x+22,302,val,"SB",Math.min(28,28*(cw-44)/p.width(val,"SB",28)),C.tealD);
+    const de = hi && nor > ent; if (de) riscado(p,x+22,331,nor,true);
+    p.text(x+22,de?298:302,val,"SB",Math.min(28,28*(cw-44)/p.width(val,"SB",28)),C.tealD);
     para(p,x+22,272,obs,cw-44,"S",12,C.muted,15);
     if (i<n-1) p.text(x+cw+gap/2,312,"ou","SB",11,C.gold,"c"); });
   card(p,M,60,W-2*M,156,C.tealD,null);
